@@ -25,7 +25,7 @@ export function ProofBar({
       ? { node: (<><Counter value={rating} decimals={1} />★</>), small: (<><Counter value={reviewCount} /> reviews{source ? ` · ${source}` : ''}</>) }
       : null,
     { big: 'First in NL', small: 'to serve locally grown oysters' },
-    { big: '7 nights', small: 'plus weekend brunch' },
+    { big: 'Noon–midnight', small: 'seven days a week' },
     { big: '334 Water St', small: 'downtown, harbour side' },
   ].filter(Boolean) as { big?: string; node?: React.ReactNode; small: React.ReactNode }[]
 

@@ -25,6 +25,10 @@ export const VENUE = {
     facebook: 'https://www.facebook.com/theadelaideoysterhouse/',
   },
   openTableUrl: 'https://www.opentable.com/restaurant/profile/732820',
+  /* Google's own one-line description of the business. */
+  blurb:
+    'Hip destination for seafood, shellfish & small plates with craft beer, wines & signature cocktails.',
+  plusCode: 'H76Q+GP St. John’s',
 } as const
 
 export const FULL_ADDRESS = `${VENUE.street}, ${VENUE.city} ${VENUE.region} ${VENUE.postal}`

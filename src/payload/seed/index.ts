@@ -39,13 +39,12 @@ const run = async () => {
         'Six or seven varietals on ice, most of them pulled out of water within a day’s drive. Small plates that borrow from everywhere and apologise to nobody. A room that is louder at ten than it was at seven, on purpose.',
       roomCaption: 'Thursday, 9:40pm',
       rawBarIntro: 'Whatever came in today, on ice, until it runs out.',
-      // Real, sourced aggregate — Restaurant Guru, checked July 2026.
-      // Dated on purpose so a stale figure is visible on the page itself.
+      // Real, from the restaurant's own Google Business Profile.
       rating: 4.5,
-      reviewCount: 1722,
-      ratingSource: 'Restaurant Guru',
-      ratingSourceUrl: 'https://restaurantguru.com/Adelaide-Oyster-House-St-Johns',
-      ratingCheckedOn: '2026-07-01T00:00:00.000Z',
+      reviewCount: 886,
+      ratingSource: 'Google',
+      ratingSourceUrl: 'https://maps.app.goo.gl/JJBBCboCtbivXpTL6',
+      ratingCheckedOn: '2026-07-30T00:00:00.000Z',
     },
   })
   payload.logger.info('Homepage copy set.')
@@ -88,9 +87,9 @@ const run = async () => {
   payload.logger.info(`Seeded ${MENU_SEED.length} menu items.`)
 
   payload.logger.info('')
-  payload.logger.info('SEED DATA IS RECONSTRUCTED — see src/payload/seed/data.ts.')
-  payload.logger.info('Prices are invented. Hours are from aggregators, not the restaurant.')
-  payload.logger.info('The Newfoundland oyster farm name is a placeholder.')
+  payload.logger.info('REAL: hours, rating and review count come from the business Google profile.')
+  payload.logger.info('STILL RECONSTRUCTED: menu prices are invented, and the Newfoundland')
+  payload.logger.info('oyster farm name is a placeholder. See src/payload/seed/data.ts.')
 }
 
 /* Top-level await, not `void run()`. The Payload CLI evaluates this module and

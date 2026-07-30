@@ -79,8 +79,9 @@ Three rules the system enforces:
 Content in the repository is **reconstructed**, not supplied by the restaurant.
 All of it needs replacing:
 
+- [x] ~~Hours~~ — now real, from the business Google profile: seven days, noon to midnight.
+- [x] ~~Rating~~ — now real: 4.5 across 886 Google reviews, sourced and dated.
 - [ ] **Menu prices are invented.** Plausible for St. John's, entirely fabricated.
-- [ ] **Hours come from aggregators**, not the restaurant. Confirm and re-seed.
 - [ ] **The Newfoundland oyster farm name is a placeholder.**
 - [ ] **Photography is licensed stock** — see `public/stock/CREDITS.md`.
 - [ ] Review quotes are deliberately empty. They get copied verbatim with

@@ -6,9 +6,10 @@
    This is a spec build, so the content below is RECONSTRUCTED, not supplied
    by the restaurant:
 
-   • Hours match what aggregators (Yellow Pages, Yelp, OpenTable) report as of
-     July 2026. The restaurant's own site publishes no hours at all, so these
-     are unconfirmed and must be verified with the client before launch.
+   • HOURS AND RATING ARE NOW REAL. Both were read from the restaurant's own
+     Google Business Profile, which the listing says the business updated 5
+     weeks ago. Seven days, noon to midnight. The earlier split-service and
+     weekend-brunch pattern came from third-party aggregators and was wrong.
 
    • Menu items are drawn from dishes named repeatedly in public reviews and
      menu aggregators. PRICES ARE INVENTED — plausible for St. John's, but
@@ -26,17 +27,21 @@
    ========================================================================== */
 
 export const HOURS_SEED = {
-  barWalkInOnly: true,
+  // Google shows 'Accepts reservations' and 'Dinner reservations recommended',
+  // not walk-in-only. The earlier walk-in claim was reconstructed and wrong.
+  barWalkInOnly: false,
   services: [
-    { day: '1' as const, service: 'dinner' as const, opens: '17:00', closes: '22:00', closesNextDay: false },
-    { day: '2' as const, service: 'dinner' as const, opens: '17:00', closes: '22:00', closesNextDay: false },
-    { day: '3' as const, service: 'dinner' as const, opens: '17:00', closes: '22:00', closesNextDay: false },
-    { day: '4' as const, service: 'dinner' as const, opens: '17:00', closes: '00:00', closesNextDay: true },
-    { day: '5' as const, service: 'brunch' as const, opens: '12:00', closes: '15:00', closesNextDay: false },
-    { day: '5' as const, service: 'dinner' as const, opens: '17:00', closes: '00:00', closesNextDay: true },
-    { day: '6' as const, service: 'brunch' as const, opens: '12:00', closes: '15:00', closesNextDay: false },
-    { day: '6' as const, service: 'dinner' as const, opens: '17:00', closes: '00:00', closesNextDay: true },
-    { day: '0' as const, service: 'dinner' as const, opens: '17:00', closes: '00:00', closesNextDay: true },
+    // Seven days, noon to midnight, per the business's own Google listing.
+    // closesNextDay is set on every row because 00:00 belongs to the following
+    // day — without it each window evaluates as zero length and the site would
+    // report 'closed' during every service.
+    { day: '1' as const, service: 'dinner' as const, opens: '12:00', closes: '00:00', closesNextDay: true },
+    { day: '2' as const, service: 'dinner' as const, opens: '12:00', closes: '00:00', closesNextDay: true },
+    { day: '3' as const, service: 'dinner' as const, opens: '12:00', closes: '00:00', closesNextDay: true },
+    { day: '4' as const, service: 'dinner' as const, opens: '12:00', closes: '00:00', closesNextDay: true },
+    { day: '5' as const, service: 'dinner' as const, opens: '12:00', closes: '00:00', closesNextDay: true },
+    { day: '6' as const, service: 'dinner' as const, opens: '12:00', closes: '00:00', closesNextDay: true },
+    { day: '0' as const, service: 'dinner' as const, opens: '12:00', closes: '00:00', closesNextDay: true },
   ],
   exceptions: [],
 }

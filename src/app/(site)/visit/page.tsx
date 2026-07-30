@@ -112,23 +112,23 @@ export default async function VisitPage() {
 
               <div
                 style={{ marginTop: '2rem', display: 'grid', gap: 'var(--grid-gutter)' }}
-                className="md:!grid-cols-3"
+                className="md:!grid-cols-2"
               >
                 <Note title="Parking">
-                  Metered street parking on Water Street is free after 6pm and on
-                  Sundays. The municipal lots on Water Street West and Harbour
-                  Drive are a two-minute walk and considerably less optimistic
-                  than circling.
+                  Paid street parking on Water Street. The municipal lots on
+                  Water Street West and Harbour Drive are a short walk and
+                  considerably less optimistic than circling.
                 </Note>
-                <Note title="Walking">
-                  Five to ten minutes from most downtown hotels and about the same
-                  from the harbourfront. Water Street is on a hill — wear the
-                  shoes you would wear for a hill.
+                <Note title="Getting a table">
+                  Reservations are accepted, and recommended for dinner.
+                  There is usually a wait without one, especially later in
+                  the week.
                 </Note>
-                <Note title="Bar seating">
-                  Walk-in only. If the dining room is booked out the bar is
-                  genuinely the better seat: you can watch the shucking and the
-                  bartenders will talk you through the board.
+                <Note title="Accessibility">
+                  Wheelchair-accessible entrance, washroom and parking lot.
+                </Note>
+                <Note title="Also here">
+                  Outdoor seating, takeout, a full bar on site and free Wi-Fi.
                 </Note>
               </div>
             </div>
