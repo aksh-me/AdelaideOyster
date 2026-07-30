@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
-import { getPayload } from 'payload'
-import config from '@payload-config'
+import { getMenu } from '@/lib/content'
 import { PageHeader } from '@/components/PageHeader'
 import { MenuBoard } from '@/components/menu/MenuBoard'
 import { JsonLd } from '@/components/JsonLd'
@@ -20,16 +19,7 @@ const SECTION_LABELS: Record<string, string> = Object.fromEntries(
 )
 
 export default async function MenuPage() {
-  const payload = await getPayload({ config })
-  const res = await payload.find({
-    collection: 'menu-items',
-    where: { available: { equals: true } },
-    sort: 'sortOrder',
-    limit: 300,
-    depth: 0,
-  })
-
-  const items = res.docs
+  const items = await getMenu()
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
 
   return (
