@@ -1,0 +1,48 @@
+/* ==========================================================================
+   THE ADELAIDE OYSTER HOUSE — stylesheet entry (v2)
+
+   Order is load-bearing:
+     1. tailwindcss — establishes the layer cascade
+     2. tokens      — @theme, the single source of design truth
+     3. grid        — @utility definitions that consume the tokens
+     4. texture     — grade and paper
+   ========================================================================== */
+
+@import 'tailwindcss';
+
+@source '../';
+
+@import './tokens.css';
+@import './grid.css';
+@import './texture.css';
+@import './motion.css';
+
+/* --------------------------------------------------------------------------
+   SCROLL ENGINE
+   Inlined so the scroll layer costs no extra request. Only applied when the
+   engine is actually running — under reduced motion these classes are never
+   added and native scrolling is handed back untouched.
+   -------------------------------------------------------------------------- */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Horizontal scrollers hide their track — the affordance is a partially
+   visible next card. They remain keyboard-scrollable. */
+[data-lenis-prevent]::-webkit-scrollbar {
+  display: none;
+}

@@ -1,0 +1,573 @@
+/* ==========================================================================
+   THE MOTION LANGUAGE
+
+   What makes motion read as expensive is not how much there is — it is that
+   every moving thing on the site shares one curve, one rhythm, and one set of
+   distances. Coherence is the craft. A dozen unrelated effects, each fine on
+   its own, is what makes a site feel generated.
+
+   So: ONE entrance curve, ONE exit curve, four durations, and a fixed
+   vocabulary of transforms. Nothing here invents its own timing.
+
+   THE VOCABULARY
+     rise      content enters 12px low, fading           260ms
+     wipe      images reveal by clip-path from the bottom 600ms
+     lift      hover raises an element 1px                160ms
+     press     active state settles to 0.985 scale        120ms
+     sweep     an underline grows from the left           240ms
+     breathe   a status dot pulses, slowly                2.8s loop
+     condense  the header tightens on scroll              260ms
+
+   REDUCED MOTION
+   Every rule below is inside a `prefers-reduced-motion: no-preference` query
+   or is a transition that the global reduce block already flattens. Nothing
+   here can leave content hidden: transforms and opacity are applied by
+   script, and the CSS resting state is always the finished state.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   IMAGE WIPE
+   Images reveal by uncovering rather than fading. A fade reads as "loading";
+   an uncover reads as "presented". This is the single most valuable 600ms on
+   the site because photography is what the whole direction rests on.
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .wipe {
+    clip-path: inset(0 0 100% 0);
+    transition:
+      clip-path 600ms var(--ease-out),
+      opacity 400ms var(--ease-out);
+    opacity: 0;
+  }
+
+  .wipe[data-shown='true'] {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   HOVER — figures
+   The frame never moves; the image inside it scales very slightly. This is a
+   deliberate distinction from scale-on-hover, which enlarges the whole card
+   and is one of the clearest generated-layout tells. Here the geometry of the
+   page is fixed and only the picture breathes inside its own window.
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .graded > img {
+    transition: transform 600ms var(--ease-out);
+    will-change: transform;
+  }
+
+  a:hover .graded > img,
+  .card:hover .graded > img {
+    transform: scale(1.03);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   HOVER — cards
+   1px of lift and a hairline that warms. Elevation is never announced with a
+   larger shadow; that reads as a template.
+   -------------------------------------------------------------------------- */
+
+.card {
+  transition:
+    transform 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    box-shadow 160ms var(--ease-out);
+}
+
+a:hover > .card,
+a.card:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in oklab, var(--color-persimmon) 45%, var(--color-hairline));
+  box-shadow: var(--shadow-2);
+}
+
+/* --------------------------------------------------------------------------
+   PRESS
+   Tactility. Buttons settle very slightly under the finger, then release.
+   Kept at 0.985 — anything more looks like a toy.
+   -------------------------------------------------------------------------- */
+
+.btn {
+  transition:
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    transform 120ms var(--ease-out);
+}
+
+.btn:active {
+  transform: scale(0.985);
+}
+
+/* --------------------------------------------------------------------------
+   SWEEP
+   Nav and text links grow an underline from the left rather than fading one
+   in. Uses a pseudo-element on a positioned parent so it cannot escape and
+   contribute to document overflow — the bug that cost a day in v1.
+   -------------------------------------------------------------------------- */
+
+.sweep {
+  position: relative;
+}
+
+.sweep::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0.35em;
+  height: 1.5px;
+  width: 100%;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 240ms var(--ease-out);
+  pointer-events: none;
+}
+
+.sweep:hover::after,
+.sweep:focus-visible::after,
+.sweep[aria-current='page']::after {
+  transform: scaleX(1);
+}
+
+/* --------------------------------------------------------------------------
+   ARROW NUDGE
+   A link ending in an arrow moves the arrow, not the text. Moving the label
+   causes a reflow-looking shimmy; moving one glyph reads as intent.
+   -------------------------------------------------------------------------- */
+
+.nudge .arrow {
+  display: inline-block;
+  transition: transform 240ms var(--ease-out);
+}
+
+.nudge:hover .arrow,
+.nudge:focus-visible .arrow {
+  transform: translateX(3px);
+}
+
+/* --------------------------------------------------------------------------
+   BREATHE
+   The open-status dot. Slow enough to read as a pulse rather than a blink,
+   and it stops entirely when the venue is closed — a pulsing dot next to
+   "Closed" is a small lie.
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .breathe[data-open='true'] {
+    animation: breathe 2.8s var(--ease-out) infinite;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.86);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   SCROLL PROGRESS
+   2px of persimmon at the very top. The only always-on moving element on the
+   site, and it earns that by being information rather than decoration.
+   -------------------------------------------------------------------------- */
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  transform-origin: left;
+  transform: scaleX(0);
+  background-color: var(--color-persimmon);
+  z-index: 60;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   HEADER CONDENSE
+   -------------------------------------------------------------------------- */
+
+.site-header {
+  transition:
+    border-color 260ms var(--ease-out),
+    background-color 260ms var(--ease-out);
+}
+
+.site-header-inner {
+  transition: min-height 260ms var(--ease-out);
+}
+
+/* --------------------------------------------------------------------------
+   CHIPS AND FIELDS
+   Filters, radio pills and inputs share the hover/active timing of buttons so
+   the whole interface feels like one mechanism.
+   -------------------------------------------------------------------------- */
+
+label.chip,
+.field {
+  transition:
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out);
+}
+
+label.chip:active {
+  transform: scale(0.985);
+}
+
+/* --------------------------------------------------------------------------
+   PAGE TRANSITION
+   The incoming page is never delayed. It renders, then settles. Holding a
+   visitor on the old route while an animation finishes makes every navigation
+   feel slower than it is.
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .route-enter {
+    animation: route-enter 260ms var(--ease-out) both;
+  }
+}
+
+@keyframes route-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   RAIL
+   Grab cursor only where dragging is actually available — a grab cursor on a
+   touch device or over a link is a lie about the affordance.
+   -------------------------------------------------------------------------- */
+
+@media (hover: hover) and (pointer: fine) {
+  .rail {
+    cursor: grab;
+  }
+  .rail[data-dragging='true'] {
+    cursor: grabbing;
+  }
+  .rail[data-dragging='true'] * {
+    pointer-events: none;
+  }
+}
+
+/* ==========================================================================
+   VIEW TRANSITIONS
+
+   The content wipes; the chrome holds still. Each piece of persistent
+   furniture gets its own view-transition-name, which lifts it out of the root
+   snapshot so it is never part of the cross-fade. A header that flickers on
+   every navigation is the giveaway that a "page transition" is really just an
+   overlay.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header {
+    view-transition-name: site-header;
+  }
+
+  .progress {
+    view-transition-name: scroll-progress;
+  }
+
+  [data-action-bar] {
+    view-transition-name: action-bar;
+  }
+
+  /* The outgoing page steps back and away rather than simply dissolving —
+     dissolves read as a slideshow. */
+  ::view-transition-old(root) {
+    animation:
+      vt-out 240ms var(--ease-in-out) both,
+      vt-lift-out 240ms var(--ease-in-out) both;
+  }
+
+  /* The incoming page uncovers from the bottom, matching the .wipe language
+     used for every photograph on the site. One vocabulary, applied at page
+     scale. */
+  ::view-transition-new(root) {
+    animation:
+      vt-in 420ms var(--ease-out) both,
+      vt-wipe 420ms var(--ease-out) both;
+  }
+
+  /* Chrome does not animate at all. Holding it perfectly still is the whole
+     effect — the eye reads the furniture as fixed and only the content moves. */
+  ::view-transition-group(site-header),
+  ::view-transition-group(scroll-progress),
+  ::view-transition-group(action-bar) {
+    animation: none;
+  }
+
+  ::view-transition-old(site-header),
+  ::view-transition-new(site-header),
+  ::view-transition-old(scroll-progress),
+  ::view-transition-new(scroll-progress),
+  ::view-transition-old(action-bar),
+  ::view-transition-new(action-bar) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+}
+
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-lift-out {
+  to {
+    transform: translateY(-10px) scale(0.995);
+  }
+}
+
+@keyframes vt-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-wipe {
+  from {
+    clip-path: inset(35% 0 0 0);
+    transform: translateY(14px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   HAMBURGER + MOBILE SHEET
+
+   The sheet stays MOUNTED and is driven by data-open. Unmounting on close is
+   the common shortcut and it makes an exit animation impossible — the element
+   is gone before it can animate out, so menus snap shut. Keeping it mounted
+   costs one hidden element and buys a real close.
+
+   While closed it is `inert` and visibility:hidden, so it is unreachable by
+   keyboard and invisible to screen readers despite still being in the DOM.
+   ========================================================================== */
+
+.burger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.5rem; /* optical alignment to the shell edge */
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--color-ink);
+}
+
+.burger-box {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 12px;
+}
+
+.burger-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  border-radius: 2px;
+  background-color: currentColor;
+  transition:
+    transform 320ms var(--ease-out),
+    top 200ms var(--ease-out);
+}
+
+.burger-line:nth-child(1) {
+  top: 0;
+}
+.burger-line:nth-child(2) {
+  top: 10.5px;
+}
+
+/* Both lines travel to the centre first, then rotate. Sequencing the
+   translate ahead of the rotation is what stops the X looking like it was
+   assembled from two unrelated sticks. */
+.burger[data-open='true'] .burger-line:nth-child(1) {
+  top: 5.25px;
+  transform: rotate(45deg);
+}
+
+.burger[data-open='true'] .burger-line:nth-child(2) {
+  top: 5.25px;
+  transform: rotate(-45deg);
+}
+
+.burger:hover {
+  color: var(--color-persimmon);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burger-line {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   SHEET
+   -------------------------------------------------------------------------- */
+
+.sheet {
+  overflow: hidden;
+  background-color: var(--color-bone);
+  border-top: 1px solid var(--color-hairline);
+  transition:
+    grid-template-rows 360ms var(--ease-out),
+    opacity 240ms var(--ease-out),
+    visibility 0s linear 360ms;
+  display: grid;
+  grid-template-rows: 0fr; /* animatable in modern browsers */
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* The direct child of the 0fr row must carry NO padding of its own. min-height:0
+   collapses content but not padding, so putting the nav here left the closed
+   sheet 33px tall — a permanent gap under the header on mobile. The padding
+   lives on the nav one level deeper instead. */
+.sheet-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sheet[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 360ms var(--ease-out),
+    opacity 200ms var(--ease-out),
+    visibility 0s linear 0s;
+}
+
+/* Links cascade in. Delay only applies while opening — on close everything
+   leaves together, because a staggered exit makes a menu feel reluctant. */
+.sheet-item {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 240ms var(--ease-out),
+    transform 240ms var(--ease-out);
+}
+
+.sheet[data-open='true'] .sheet-item {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--i, 0) * 45ms + 90ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .sheet[data-open='true'],
+  .sheet-item,
+  .sheet[data-open='true'] .sheet-item {
+    transition: none;
+    transition-delay: 0s;
+  }
+}
+
+/* ==========================================================================
+   THE BOARD
+
+   Typographic, calm, two columns — the raw bar as it exists on the wall, not
+   as a swipeable product carousel. Replaces a drag rail whose seven cards
+   carried 21 progress meters between them.
+
+   column-count rather than grid, so rows read DOWN the first column then
+   across, the way a printed menu does. A grid would read left-to-right like a
+   spreadsheet.
+   ========================================================================== */
+
+.board-columns {
+  margin-top: 2.5rem;
+  column-gap: clamp(2rem, 5vw, 4rem);
+}
+
+@media (width >= 48rem) {
+  .board-columns {
+    column-count: 2;
+  }
+}
+
+.board-row {
+  /* break-inside stops a name and its origin line being split across the
+     column boundary — the single most common column-layout defect. */
+  break-inside: avoid;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  column-gap: 0.5rem;
+  padding-block: 0.85rem;
+  border-bottom: 1px solid color-mix(in oklab, var(--color-hairline) 70%, transparent);
+}
+
+.board-name {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+
+/* Newfoundland marker. A two-letter tag rather than a filled chip — the chip
+   version put a loud persimmon block on the busiest row of the page. */
+.board-flag {
+  display: inline-block;
+  vertical-align: 0.28em;
+  font-family: var(--font-ui);
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-persimmon);
+}
+
+/* The dot leader. A printed-menu device that does real work: it carries the
+   eye from a name to a price across a gap that changes width every row. */
+.board-leader {
+  align-self: end;
+  margin-bottom: 0.32em;
+  border-bottom: 1.5px dotted color-mix(in oklab, var(--color-stone) 45%, transparent);
+}
+
+.board-price {
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.board-origin {
+  grid-column: 1 / -1;
+  margin-top: 0.2rem;
+  font-size: var(--text-small);
+  color: var(--color-stone);
+}

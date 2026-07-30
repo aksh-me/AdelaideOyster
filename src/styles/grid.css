@@ -1,0 +1,210 @@
+/* ==========================================================================
+   GRID & PRIMITIVES v2
+
+   v1 used a deliberate optical offset — content sat off-centre-left on every
+   page. It was defensible editorially and it read as disorienting. The client
+   rejected the whole direction, so the spine is symmetric now and asymmetry
+   is used ONCE, inside a single editorial module, rather than everywhere.
+   ========================================================================== */
+
+@utility shell {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+  max-width: var(--shell-max);
+}
+
+@utility grid-adelaide {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+}
+
+@utility col-full {
+  grid-column: 1 / -1;
+}
+
+/* The default content column.
+   Spans the full shell at every width so it shares its left AND right edge
+   with the hero, the proof bar, the dish grid, the bands and the footer.
+
+   It used to be `2 / 12`, which inset it by one column — about 100px at
+   1440 — and produced a visible step every time the page moved from a
+   full-width section to a col-main one. Six files use this utility, so that
+   single declaration misaligned five routes at once.
+
+   Reading width is NOT this utility's job. Prose is constrained by `.measure`
+   (66ch), which is the correct tool and works independently of the grid. */
+@utility col-main {
+  grid-column: 1 / -1;
+}
+
+/* Narrow, centred — for standalone prose. */
+@utility col-narrow {
+  grid-column: 1 / -1;
+
+  @media (width >= 64rem) {
+    grid-column: 3 / 11;
+  }
+}
+
+/* Split halves for image/text pairings. */
+@utility col-half-a {
+  grid-column: 1 / -1;
+
+  @media (width >= 64rem) {
+    grid-column: 1 / 7;
+  }
+}
+
+@utility col-half-b {
+  grid-column: 1 / -1;
+
+  @media (width >= 64rem) {
+    grid-column: 7 / 13;
+  }
+}
+
+@utility measure {
+  max-width: var(--measure);
+}
+
+@utility section-y {
+  padding-block: var(--spacing-section);
+}
+
+/* --------------------------------------------------------------------------
+   RULES
+   Hairline is a border colour and nothing else. It is never type.
+   -------------------------------------------------------------------------- */
+
+@utility rule-t {
+  border-top: 1px solid var(--color-hairline);
+}
+
+@utility rule-b {
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+/* --------------------------------------------------------------------------
+   TOUCH TARGETS
+
+   44px minimum on every control. Enforced with layout, never with a
+   negative-inset ::after — that pattern is an absolutely-positioned box that
+   escapes ancestor overflow, and it is exactly what produced v1's invisible
+   horizontal scroll.
+   -------------------------------------------------------------------------- */
+
+@utility tap {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   LABEL
+   Short labels only — one to three words. Never a sentence. Sentences use
+   --text-small at 15px minimum.
+   -------------------------------------------------------------------------- */
+
+@utility label {
+  font-family: var(--font-ui);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   BUTTONS
+   -------------------------------------------------------------------------- */
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding-inline: 1.5rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-ui);
+  font-size: var(--text-small);
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+@utility btn-primary {
+  background-color: var(--color-persimmon);
+  color: var(--color-bone);
+
+  /* DARKER on hover. Brightening a filled control on a light ground drops the
+     label below AA — the first accent considered here computed to 3.62:1. */
+  &:hover {
+    background-color: var(--color-persimmon-deep);
+  }
+}
+
+@utility btn-secondary {
+  background-color: transparent;
+  color: var(--color-ink);
+  border-color: var(--color-ink);
+
+  &:hover {
+    background-color: var(--color-ink);
+    color: var(--color-bone);
+  }
+}
+
+/* For use inside a sea band, where persimmon on sea is too close in value. */
+@utility btn-on-sea {
+  background-color: var(--color-bone);
+  color: var(--color-sea);
+
+  &:hover {
+    background-color: var(--color-sand);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   SURFACES
+   Elevation is a hairline plus a warm, tight shadow — never a big soft blur.
+   -------------------------------------------------------------------------- */
+
+@utility card {
+  background-color: var(--color-sand);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-1);
+}
+
+@utility field {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--color-sand);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  color: var(--color-ink);
+
+  &::placeholder {
+    color: var(--color-stone);
+  }
+
+  &:focus-visible {
+    border-color: var(--color-persimmon);
+  }
+}
+
+/* Inverted band. Punctuation between bone sections, never the dominant mode. */
+@utility band-sea {
+  background-color: var(--color-sea);
+  color: var(--color-bone);
+}

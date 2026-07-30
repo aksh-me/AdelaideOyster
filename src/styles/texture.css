@@ -1,0 +1,104 @@
+/* ==========================================================================
+   TEXTURE v2 — paper, not noise
+
+   The anti-generative work is different on a light ground. v1 fought flatness
+   with a dark grain overlay. Here it is a barely-there warm paper tooth on
+   sand surfaces, plus a single unified grade so that a photo library
+   assembled from mixed sources — stock now, the client's own later — reads as
+   one thing.
+
+   That grade is doing brand work. It is what makes borrowed images feel owned.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   PAPER
+   Fixed viewport layer, inset: 0 — never larger. In v1 this was inset: -50%
+   to give a jitter animation room, which made it wider than the viewport and
+   silently extended the document's scroll width.
+   -------------------------------------------------------------------------- */
+
+.paper::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* --------------------------------------------------------------------------
+   THE GRADE
+   Deliberately gentle. v1 crushed blacks and desaturated hard, which suited a
+   candlelit room. Bright and appetising wants the opposite: open highlights,
+   warmth lifted slightly, saturation just under natural so food reads as food
+   rather than as a filter.
+   -------------------------------------------------------------------------- */
+
+.graded {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  isolation: isolate;
+}
+
+.graded > img,
+.graded > video,
+.graded > picture > img {
+  filter: saturate(0.96) contrast(1.02) brightness(1.02);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A whisper of warmth, so mixed sources share a temperature. */
+.graded::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--color-persimmon);
+  mix-blend-mode: soft-light;
+  opacity: 0.06;
+}
+
+/* Full-bleed imagery that must carry white text sits on a sea wash instead of
+   a black scrim — a grey scrim on a warm photo is the fastest way to make it
+   look like stock. */
+.graded-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--color-sea) 10%, transparent) 0%,
+    color-mix(in oklab, var(--color-sea) 55%, transparent) 100%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   PLACEHOLDER
+   Every image slot ships CMS-swappable. Until a real photograph lands, this
+   is what renders — designed, labelled, and impossible to mistake for
+   finished work. v1's failure mode was placeholders that looked like bugs.
+   -------------------------------------------------------------------------- */
+
+.img-placeholder {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-sand);
+  border: 1px dashed var(--color-hairline);
+  border-radius: var(--radius-md);
+  color: var(--color-stone);
+  font-family: var(--font-ui);
+  font-size: var(--text-small);
+  text-align: center;
+  padding: 1.5rem;
+}
