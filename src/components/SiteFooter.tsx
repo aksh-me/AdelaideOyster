@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ROUTES } from '@/lib/routes'
 import { VENUE, FULL_ADDRESS } from '@/lib/venue'
+import { SubscribeForm } from '@/components/forms/SubscribeForm'
 
 /**
  * Footer — the last sea band.
@@ -60,15 +61,11 @@ export function SiteFooter() {
                     </Link>
                   </li>
                 ))}
-                <li>
-                  <Link
-                    href="/gift-cards"
-                    className="tap"
-                    style={{ fontSize: 'var(--text-small)', color: 'var(--color-bone)' }}
-                  >
-                    Gift cards
-                  </Link>
-                </li>
+                {/* The gift cards link used to live here, pointing at a route
+                    that does not exist — a 404 in the footer of every page.
+                    Gift cards need the client's Stripe account and whatever
+                    they already sell in the room; the link goes back the day
+                    there is something behind it. */}
               </ul>
             </nav>
 
@@ -85,24 +82,7 @@ export function SiteFooter() {
               >
                 New varietals and one-off dinners. We don&rsquo;t email often.
               </p>
-              {/* Wired to the existing Server Action in Phase 2, alongside the
-                  other forms. Static markup here keeps the homepage a pure
-                  design review rather than a half-connected app. */}
-              <form style={{ marginTop: '1rem', display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-                <label htmlFor="footer-email" className="sr-only">
-                  Email address
-                </label>
-                <input
-                  id="footer-email"
-                  type="email"
-                  placeholder="you@example.com"
-                  className="field"
-                  style={{ flex: '1 1 14rem', backgroundColor: 'var(--color-bone)' }}
-                />
-                <button type="submit" className="btn btn-on-sea">
-                  Join
-                </button>
-              </form>
+              <SubscribeForm />
             </div>
           </div>
         </div>

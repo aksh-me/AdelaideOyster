@@ -52,8 +52,16 @@ src/
   styles/           tokens · grid · texture · motion · app
 ```
 
-**Database.** SQLite for the spec build. Production swaps one adapter call in
-`src/payload.config.ts` for `postgresAdapter`; no collection or field changes.
+**Database.** SQLite locally, Postgres in production — chosen from
+`DATABASE_URI` at startup in `src/payload.config.ts`, no code change either way.
+
+**The site renders without a database.** Every read in `src/lib/content.ts`
+falls back to the seed content in `src/lib/fallback.ts`, so a deploy with no
+`DATABASE_URI` still serves the full menu, board and hours instead of an empty
+restaurant that reads as permanently closed. Payload always wins when it is
+reachable. The build log says loudly when the fallback is in use, because
+nothing on screen will — and until a database exists, the client cannot edit
+anything.
 
 **Hours.** `src/lib/hours.ts` resolves everything against `America/St_Johns`,
 which is UTC-3:30 in winter and UTC-2:30 on daylight time. It also handles
@@ -83,6 +91,13 @@ All of it needs replacing:
 - [x] ~~Rating~~ — now real: 4.5 across 886 Google reviews, sourced and dated.
 - [ ] **Menu prices are invented.** Plausible for St. John's, entirely fabricated.
 - [ ] **The Newfoundland oyster farm name is a placeholder.**
+- [ ] **"since 2013" in the homepage hero is unverified** and needs confirming
+      or cutting. It is deliberately not repeated on `/story`.
+- [ ] **No capacity figures anywhere**, on purpose — see the note at the top of
+      `/private-events`. A wrong capacity is the most expensive thing a
+      restaurant site can publish. They belong on that page once confirmed.
+- [ ] The footer's gift-cards link was removed rather than left pointing at a
+      404. It goes back when there is a page behind it.
 - [x] ~~Photography is licensed stock~~ — now the client's own, pulled from
       their gallery page. Two gaps remain, listed in `public/stock/CREDITS.md`:
       a full room with people in it, and a long table for private events.

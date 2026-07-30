@@ -1,6 +1,12 @@
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { getVenueStatus, type HoursDoc, type VenueStatus } from './hours'
+import {
+  FALLBACK_HOURS,
+  FALLBACK_HOME,
+  FALLBACK_MENU,
+  FALLBACK_OYSTERS,
+} from './fallback'
 import type { Home } from '@/payload-types'
 
 /* ==========================================================================
@@ -15,14 +21,20 @@ import type { Home } from '@/payload-types'
    unguarded query throws `no such table: hours` and takes the whole build
    down — which is exactly how the first Vercel deploy failed.
 
-   A missing database is a configuration problem, not a reason for the site to
-   be unbuildable. So each getter degrades to a safe empty value and logs
-   loudly. The empty states are already designed: "Nothing on ice just now",
-   the board's closed copy, an absent proof bar. The site renders, and the
-   warning in the build log says precisely what is wrong.
+   WHY THEY FALL BACK TO CONTENT AND NOT TO NOTHING
+   They used to degrade to empty values. The build survived, but the deployed
+   site had no menu, no oysters and a status pill reading "Closed" at every
+   hour of every day — and a visitor reads that as a closed restaurant with no
+   food, not as an unprovisioned database. The empty state was designed for
+   "the kitchen sold out", which is a different sentence entirely.
 
-   The logging is deliberately not silent. Swallowing this quietly would mean
-   a production deploy could serve an empty restaurant and look fine.
+   So each getter now degrades to the seed content in src/lib/fallback.ts.
+   Payload always wins when it is reachable; the fallback only ever fills a
+   hole. See that file for the limits of the arrangement.
+
+   The logging is deliberately not silent, and matters MORE now that the site
+   looks complete without a database: nothing on screen will tell you the CMS
+   is not connected, so the build log has to.
    ========================================================================== */
 
 async function client() {
@@ -37,30 +49,40 @@ function warn(what: string, error: unknown) {
   if (!warned) {
     warned = true
     console.warn(
-      `\n[content] Payload unavailable — rendering empty states.\n` +
+      `\n[content] Payload unavailable — serving the built-in seed content.\n` +
         `[content] Failed on: ${what}\n` +
         `[content]\n` +
         `[content]   PAYLOAD_SECRET  ${process.env.PAYLOAD_SECRET ? 'set' : '*** NOT SET ***'}\n` +
         `[content]   DATABASE_URI    ${process.env.DATABASE_URI ? 'set' : '*** NOT SET ***'}\n` +
         `[content]\n` +
-        `[content] Both are required. On Vercel: Project Settings -> Environment\n` +
-        `[content] Variables. DATABASE_URI must be a Postgres connection string;\n` +
-        `[content] SQLite cannot run on serverless.\n` +
+        `[content] Serving the seed content from src/lib/fallback.ts instead, so\n` +
+        `[content] the site is complete — but NOTHING IS EDITABLE until a\n` +
+        `[content] database exists. The admin panel will have nowhere to write.\n` +
+        `[content]\n` +
+        `[content] Both vars are required. On Vercel: Project Settings ->\n` +
+        `[content] Environment Variables. DATABASE_URI must be a Postgres\n` +
+        `[content] connection string; SQLite cannot run on serverless.\n` +
         `[content] Locally: cp .env.example .env, then npm run seed.\n` +
         `[content] Cause: ${error instanceof Error ? error.message : String(error)}\n`,
     )
   }
 }
 
-const EMPTY_HOURS: HoursDoc = { services: [], exceptions: [], barWalkInOnly: true }
-
+/**
+ * A global that has never been written returns an empty object rather than
+ * throwing, so "the database is connected but nobody ran the seed" arrives
+ * here as a document with no service windows. A restaurant with zero opening
+ * hours is not a state worth rendering — it prints "Closed" forever — so it
+ * takes the fallback too.
+ */
 export async function getHours(): Promise<HoursDoc> {
   try {
     const payload = await client()
-    return (await payload.findGlobal({ slug: 'hours', depth: 0 })) as unknown as HoursDoc
+    const doc = (await payload.findGlobal({ slug: 'hours', depth: 0 })) as unknown as HoursDoc
+    return doc?.services?.length ? doc : FALLBACK_HOURS
   } catch (error) {
     warn('hours', error)
-    return EMPTY_HOURS
+    return FALLBACK_HOURS
   }
 }
 
@@ -72,14 +94,27 @@ export async function getStatus(now: Date = new Date()): Promise<VenueStatus> {
 export async function getHome(): Promise<Home> {
   try {
     const payload = await client()
-    return (await payload.findGlobal({ slug: 'home', depth: 1 })) as Home
+    const doc = (await payload.findGlobal({ slug: 'home', depth: 1 })) as Home
+    // An unseeded global comes back as a bare row. The thesis is the one field
+    // whose absence guts a whole section, so it is the tell.
+    return doc?.thesis ? doc : FALLBACK_HOME
   } catch (error) {
     warn('home', error)
-    // Every field on this global is optional at the type level, so an empty
-    // object is a valid shape. Sections that read a missing field already
-    // handle it — the thesis and captions are all conditionally rendered.
-    return {} as Home
+    return FALLBACK_HOME
   }
+}
+
+/**
+ * Distinguishes "the collection was never seeded" from "everything sold out".
+ * Only the first deserves the fallback — an empty board on a Tuesday night is
+ * real information, and overwriting it with seed data would be a lie.
+ */
+async function isCollectionEmpty(
+  payload: Awaited<ReturnType<typeof client>>,
+  collection: 'oysters' | 'menu-items',
+) {
+  const res = await payload.count({ collection })
+  return res.totalDocs === 0
 }
 
 /** Tonight's board — availability is the daily toggle, house picks lead. */
@@ -93,10 +128,13 @@ export async function getBoard(limit = 24) {
       limit,
       depth: 0,
     })
+    if (res.docs.length === 0 && (await isCollectionEmpty(payload, 'oysters'))) {
+      return FALLBACK_OYSTERS.filter((o) => o.available).slice(0, limit)
+    }
     return res.docs
   } catch (error) {
     warn('oysters', error)
-    return []
+    return FALLBACK_OYSTERS.filter((o) => o.available).slice(0, limit)
   }
 }
 
@@ -130,10 +168,13 @@ export async function getFeaturedMenu(limit = 3) {
       limit,
       depth: 1,
     })
+    if (res.docs.length === 0 && (await isCollectionEmpty(payload, 'menu-items'))) {
+      return FALLBACK_MENU.filter((m) => m.featured).slice(0, limit)
+    }
     return res.docs
   } catch (error) {
     warn('featured menu', error)
-    return []
+    return FALLBACK_MENU.filter((m) => m.featured).slice(0, limit)
   }
 }
 
@@ -148,9 +189,12 @@ export async function getMenu(limit = 300) {
       limit,
       depth: 0,
     })
+    if (res.docs.length === 0 && (await isCollectionEmpty(payload, 'menu-items'))) {
+      return FALLBACK_MENU.slice(0, limit)
+    }
     return res.docs
   } catch (error) {
     warn('menu', error)
-    return []
+    return FALLBACK_MENU.slice(0, limit)
   }
 }

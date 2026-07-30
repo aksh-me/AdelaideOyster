@@ -1,6 +1,6 @@
 import { getPayload } from 'payload'
 import config from '../../payload.config'
-import { HOURS_SEED, OYSTERS_SEED, MENU_SEED } from './data'
+import { HOURS_SEED, HOME_SEED, OYSTERS_SEED, MENU_SEED } from './data'
 
 /**
  * Idempotent seed for the spec build. Run with:  npm run seed
@@ -31,22 +31,7 @@ const run = async () => {
   payload.logger.info(`Hours set — ${HOURS_SEED.services.length} service windows.`)
 
   /* --- Homepage copy ---------------------------------------------------- */
-  await payload.updateGlobal({
-    slug: 'home',
-    data: {
-      thesis: 'We shuck. You sit. It gets loud.',
-      thesisBody:
-        'Six or seven varietals on ice, most of them pulled out of water within a day’s drive. Small plates that borrow from everywhere and apologise to nobody. A room that is louder at ten than it was at seven, on purpose.',
-      roomCaption: 'Thursday, 9:40pm',
-      rawBarIntro: 'Whatever came in today, on ice, until it runs out.',
-      // Real, from the restaurant's own Google Business Profile.
-      rating: 4.5,
-      reviewCount: 886,
-      ratingSource: 'Google',
-      ratingSourceUrl: 'https://maps.app.goo.gl/JJBBCboCtbivXpTL6',
-      ratingCheckedOn: '2026-07-30T00:00:00.000Z',
-    },
-  })
+  await payload.updateGlobal({ slug: 'home', data: HOME_SEED })
   payload.logger.info('Homepage copy set.')
 
   /* --- Reviews: intentionally NOT seeded ---------------------------------

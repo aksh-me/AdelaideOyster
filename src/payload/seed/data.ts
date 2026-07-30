@@ -46,6 +46,20 @@ export const HOURS_SEED = {
   exceptions: [],
 }
 
+export const HOME_SEED = {
+  thesis: 'We shuck. You sit. It gets loud.',
+  thesisBody:
+    'Six or seven varietals on ice, most of them pulled out of water within a day’s drive. Small plates that borrow from everywhere and apologise to nobody. A room that is louder at ten than it was at seven, on purpose.',
+  roomCaption: 'Thursday, 9:40pm',
+  rawBarIntro: 'Whatever came in today, on ice, until it runs out.',
+  // Real, from the restaurant's own Google Business Profile.
+  rating: 4.5,
+  reviewCount: 886,
+  ratingSource: 'Google',
+  ratingSourceUrl: 'https://maps.app.goo.gl/JJBBCboCtbivXpTL6',
+  ratingCheckedOn: '2026-07-30T00:00:00.000Z',
+}
+
 export const OYSTERS_SEED = [
   {
     name: 'Beau Soleil',
