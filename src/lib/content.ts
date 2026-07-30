@@ -37,11 +37,16 @@ function warn(what: string, error: unknown) {
   if (!warned) {
     warned = true
     console.warn(
-      `\n[content] Database unavailable — rendering empty states.\n` +
+      `\n[content] Payload unavailable — rendering empty states.\n` +
         `[content] Failed on: ${what}\n` +
-        `[content] DATABASE_URI is ${process.env.DATABASE_URI ? 'set' : 'NOT SET'}.\n` +
-        `[content] Locally: run "npm run seed". On a host: set DATABASE_URI to a\n` +
-        `[content] Postgres connection string — SQLite cannot run on serverless.\n` +
+        `[content]\n` +
+        `[content]   PAYLOAD_SECRET  ${process.env.PAYLOAD_SECRET ? 'set' : '*** NOT SET ***'}\n` +
+        `[content]   DATABASE_URI    ${process.env.DATABASE_URI ? 'set' : '*** NOT SET ***'}\n` +
+        `[content]\n` +
+        `[content] Both are required. On Vercel: Project Settings -> Environment\n` +
+        `[content] Variables. DATABASE_URI must be a Postgres connection string;\n` +
+        `[content] SQLite cannot run on serverless.\n` +
+        `[content] Locally: cp .env.example .env, then npm run seed.\n` +
         `[content] Cause: ${error instanceof Error ? error.message : String(error)}\n`,
     )
   }
