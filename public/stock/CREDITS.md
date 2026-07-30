@@ -1,54 +1,42 @@
-# Stock image provenance
+# Image provenance
 
-All images below are from **Unsplash**, under the [Unsplash
-License](https://unsplash.com/license): free for commercial use, no attribution
-required. Attribution is recorded here anyway so provenance is documented and
-any image can be traced or replaced.
+**The stock photography is gone.** Every image in this directory, and every
+image in `/public/gallery`, is now the restaurant's own, taken from
+[theadelaideoysterhouse.com/gallery](https://theadelaideoysterhouse.com/gallery/)
+and re-encoded (max 1600px, mozjpeg q78–80). The directory is still called
+`stock` because that name is the contract between `src/lib/images.ts` and the
+filesystem; renaming it would only move the same files around.
 
-| File | Unsplash photo | Why it was chosen |
+| File | What it is | Where it appears |
 |---|---|---|
-| `hero-room.jpg` | `3e_i3-KLhe4` | Busy dining room, natural daylight, a server mid-walk. Real people and energy — the thing the rejected v1 had none of. |
-| `oyster-farm.jpg` | `pGBJgIZwPks` | Oysters on ice with lemon, cold coastal water, a working boat. Reads as Atlantic Canada. Cropped low so the oysters carry the frame. |
-| `long-table.jpg` | `G0H58Z5aPog` | Warm wood, a set table. Cropped low to keep the table and lose the tropical foliage. |
-| `small-plates.jpg` | `CBCOGvb6-Lg` | A table of shared small plates, hands reaching in, bright natural light. Makes no claim about any specific dish — which is exactly why it works. |
-| `room-night.jpg` | `zA_-gWiwjh0` | A packed room at night — brick, exposed beams, globe pendants, people mid-conversation. Faces small or turned; no competing business signage. Saturation pulled to 0.86 so its red cast does not compound with the site grade. |
+| `hero-room.jpg` | Dressed oysters along a wooden board, exposed brick behind | Homepage hero |
+| `room-night.jpg` | The back bar, arched shelving stacked with bottles | "After nine" band |
+| `oyster-farm.jpg` | Hands shucking at the bar, shells lined up | Provenance section |
+| `long-table.jpg` | The Water Street storefront at night, lit from inside | Private events teaser |
+| `small-plates.jpg` | A crisp fried plate with sesame, chilli and pickled slaw | Small plates section |
 
-Every one was viewed before being installed.
+Alt text in `src/lib/images.ts` was rewritten to match — it previously described
+the stock photographs, and stale alt text is worse than none.
 
-## Rejected, and why
+## Excluded from the client's own gallery page
 
-| Photo | Rejected because |
-|---|---|
-| `yNxgABLindw` | Carried another restaurant's signage — "Bistro Bouda… Oyster Bar", "Full Service Dining". A different identifiable business's branding presented as this room. |
-| `WWST6E8LxeE` | Dark, moody, identifiable NYC skyline. The exact direction the client rejected. |
-| `poI7DelFiVA` | Dark and completely empty. No people, no energy. |
-| `avAQc2UVErQ` | Street market at night, heavy teal-and-orange grade, sharply-focused identifiable faces. |
-| `EjHiN2KxTO4`, `mLPNw6L5t5o`, `nMwm6JeNxTI` | Empty rooms and table details. The night band needs people — an empty room cannot illustrate "it gets loud after nine". |
-| `xdcr4Z-KTcU`, `Sj6oEgQGZBY` | Searched as "Korean fried chicken", both returned Southern fried chicken on black backgrounds. See below. |
+Nine of the twenty-six images on their gallery page are hosted on
+`angelbuttery56153dc027-gityk.wordpress.com`, an unrelated third-party
+WordPress site. Provenance and licence unknown, so none of them were taken.
+Only the fifteen served from the restaurant's own domain were used.
 
-## The dish slots were removed, not left empty
+## Still no per-dish photography
 
-There used to be three image slots, one beneath each featured dish name and
-price. They were removed rather than filled, for two reasons.
+The client's photographs are real, but the menu names and prices in the seed
+are **reconstructed**. Pairing a real photograph with an invented dish name is
+a worse misrepresentation than pairing it with nothing, so the featured dishes
+stay as type. Per-dish photography is an image upload on the menu item itself
+in the CMS, ready the moment the real menu lands.
 
-**Honesty.** A stock plate sitting under a real dish name and a real price
-misrepresents the restaurant's food.
+## Still worth asking the client for
 
-**And the matches do not exist.** Both candidates reviewed for "Korean Fried
-Chicken" came back as Southern fried chicken on black backgrounds — wrong dish,
-wrong light, and obvious to anyone reading a caption that names gochujang glaze,
-sesame and scallion. No amount of searching fixes a gap in the source library.
-
-The section now carries one atmosphere image and sets the three dishes as type,
-which is where their names, descriptions and prices belong anyway.
-
-**Per-dish photography is still fully supported** — it is an image upload on the
-menu item itself in the CMS, ready the moment the client supplies their own
-shots.
-
-## A note on the night band
-
-The client's own phone photo of a full room on a Thursday would still beat
-`room-night.jpg`. It is the one shot every owner already has, and authenticity
-does the selling in that section. Treat it as a good stand-in, not a final
-answer.
+- A full room on a busy Thursday, with people in it. Nothing in their gallery
+  shows the room full, and the "it gets loud after nine" band is making a
+  claim its photograph cannot support.
+- A long table set for a group, for the private events section — the storefront
+  is standing in for it.

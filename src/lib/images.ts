@@ -14,20 +14,16 @@ import path from 'node:path'
    the placeholder, never to a broken image icon.
 
    WHY THERE IS NO PER-DISH SLOT
-   There used to be three, one under each featured dish name and price. Two
-   problems killed them.
+   There used to be three, one under each featured dish name and price. It
+   started as a stock-photography problem — no Unsplash result matches a
+   specific dish, so the caption contradicts the picture.
 
-   First, pairing a stock photograph with a named dish and a real price
-   misrepresents the restaurant's food.
-
-   Second — and this is what settled it — the matches do not exist. Searching
-   "Korean fried chicken" on Unsplash returns Southern fried chicken on black
-   backgrounds: wrong dish, wrong light, and obvious to anyone who reads the
-   caption beneath it.
-
-   So the section carries ONE honest atmosphere image of a shared table and the
-   dishes stay as text. Per-dish photography remains available as a CMS upload
-   on the menu item itself, for when the client supplies their own.
+   The client's own photography removed half of that objection but not the
+   other half: the menu names and prices in the seed are reconstructed, and
+   pairing a real photograph with an invented dish name is a worse lie than
+   pairing it with nothing. The dishes stay as text until the menu is real.
+   Per-dish photography is already available as a CMS upload on the menu item
+   itself.
    ========================================================================== */
 
 export type SlotKey =
@@ -44,31 +40,36 @@ type Slot = {
   label: string
 }
 
+/* Every slot below now holds the restaurant's own photography, taken from
+   theadelaideoysterhouse.com/gallery. The filenames are the original stock
+   slot names and are deliberately unchanged — they are the contract with
+   /public/stock, and renaming them would only move the same files around.
+   Alt text describes the photograph that is actually there. */
 export const SLOTS: Record<SlotKey, Slot> = {
   hero: {
     file: 'hero-room.jpg',
-    alt: 'The dining room at The Adelaide Oyster House during evening service',
-    label: 'The room, mid-service',
+    alt: 'Dressed oysters lined along a wooden board on a bar table, exposed brick behind',
+    label: 'Oysters on the board',
   },
   room: {
     file: 'room-night.jpg',
-    alt: 'A busy bar at night, guests talking over drinks',
-    label: 'The room after nine',
+    alt: 'The back bar, arched shelving stacked with bottles under warm bulbs',
+    label: 'The bar after nine',
   },
   story: {
     file: 'oyster-farm.jpg',
-    alt: 'Freshly harvested oysters in a basket by cold Atlantic water',
-    label: 'Oysters, close and cold',
+    alt: 'Hands shucking oysters at the bar, opened shells lined up on the board',
+    label: 'Shucking, at the bar',
   },
   events: {
     file: 'long-table.jpg',
-    alt: 'A long table set for a large group',
-    label: 'A full table',
+    alt: 'The Water Street storefront at night, lit from inside',
+    label: 'The room from the street',
   },
   plates: {
     file: 'small-plates.jpg',
-    alt: 'A table of shared small plates with hands reaching in',
-    label: 'A table of small plates',
+    alt: 'A crisp fried plate with sesame, chilli and pickled slaw',
+    label: 'Off the small plates menu',
   },
 }
 

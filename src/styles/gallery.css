@@ -1,0 +1,153 @@
+/* ==========================================================================
+   GALLERY
+
+   Columns, not a grid. A uniform grid crops every photograph to the same
+   rectangle, which is how a restaurant gallery ends up looking like a stock
+   library. `columns` lets each frame keep the proportions it was shot at, so
+   the wide room shots and the square platters sit next to each other honestly.
+
+   The trade-off with CSS columns is reading order: content flows down the
+   first column before moving to the second. That is fine here — the set has
+   no narrative sequence, and the lightbox restores a single linear order for
+   keyboard and screen-reader users.
+   ========================================================================== */
+
+.gallery-columns {
+  columns: 1;
+  column-gap: var(--grid-gutter);
+}
+
+@media (width >= 40rem) {
+  .gallery-columns {
+    columns: 2;
+  }
+}
+
+@media (width >= 64rem) {
+  .gallery-columns {
+    columns: 3;
+  }
+}
+
+.gallery-item {
+  display: block;
+  width: 100%;
+  margin: 0 0 var(--grid-gutter);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  /* Without this a frame can be split across a column break mid-photograph. */
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  border-radius: var(--radius-md);
+}
+
+.gallery-item:focus-visible {
+  outline: 2px solid var(--color-persimmon);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-item {
+    transition: transform 240ms var(--ease-out);
+  }
+
+  .gallery-item:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   LIGHTBOX
+   -------------------------------------------------------------------------- */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  place-items: center;
+  padding: clamp(1rem, 4vw, 3rem);
+  /* Ink rather than black: a neutral black under a warm photograph reads as
+     grey. The site's darkest value keeps the temperature consistent. */
+  background: color-mix(in oklab, var(--color-ink) 98%, transparent);
+  cursor: zoom-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox {
+    animation: lightbox-in 200ms var(--ease-out) both;
+  }
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.lightbox-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  cursor: default;
+}
+
+.lightbox-stage img {
+  border-radius: var(--radius-md);
+}
+
+.lightbox-caption {
+  max-width: 46ch;
+  text-align: center;
+  font-size: var(--text-small);
+  line-height: 1.55;
+  /* Bone on ink — the caption is body copy, not a whisper. */
+  color: var(--color-bone);
+}
+
+.lightbox-close,
+.lightbox-nav button {
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: 0.9rem;
+  border: 1px solid color-mix(in oklab, var(--color-bone) 34%, transparent);
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-bone);
+  font-family: var(--font-ui);
+  font-size: var(--text-small);
+  cursor: pointer;
+}
+
+.lightbox-close:hover,
+.lightbox-nav button:hover {
+  background: color-mix(in oklab, var(--color-bone) 14%, transparent);
+}
+
+.lightbox-close:focus-visible,
+.lightbox-nav button:focus-visible {
+  outline: 2px solid var(--color-bone);
+  outline-offset: 3px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: clamp(1rem, 3vw, 2rem);
+  right: clamp(1rem, 3vw, 2rem);
+}
+
+.lightbox-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  color: var(--color-bone);
+  font-family: var(--font-ui);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  cursor: default;
+}

@@ -18,10 +18,6 @@ const PAGES = {
     title: 'Our Story',
     line: 'First in the province to serve a Newfoundland oyster — and the people who run the room.',
   },
-  gallery: {
-    title: 'Gallery',
-    line: 'The room, the food and the faces. Waiting on photography.',
-  },
   'private-events': {
     title: 'Private Events',
     line: 'Capacities, buyouts and the enquiry form.',

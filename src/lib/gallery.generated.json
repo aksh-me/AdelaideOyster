@@ -1,0 +1,100 @@
+[
+  {
+    "slug": "back-bar",
+    "alt": "The back bar, arched shelving stacked with bottles under warm bulbs",
+    "w": 1024,
+    "h": 683,
+    "portrait": false
+  },
+  {
+    "slug": "shucking",
+    "alt": "Hands shucking oysters at the bar, shells lined up on the board",
+    "w": 1600,
+    "h": 1067,
+    "portrait": false
+  },
+  {
+    "slug": "platter-ice",
+    "alt": "A dozen oysters on ice with lemon, mignonette and cocktail sauce",
+    "w": 1024,
+    "h": 768,
+    "portrait": false
+  },
+  {
+    "slug": "oysters-board",
+    "alt": "Dressed oysters along a wooden board against exposed brick",
+    "w": 1024,
+    "h": 683,
+    "portrait": false
+  },
+  {
+    "slug": "platter-tray",
+    "alt": "An oyster platter on a metal tray",
+    "w": 1024,
+    "h": 683,
+    "portrait": false
+  },
+  {
+    "slug": "oysters-lemon",
+    "alt": "Oysters on ice with lemon and a dish of mignonette",
+    "w": 1024,
+    "h": 768,
+    "portrait": false
+  },
+  {
+    "slug": "crispy-plate",
+    "alt": "A crisp fried dish with sesame, chilli and pickled slaw on a blue plate",
+    "w": 1024,
+    "h": 683,
+    "portrait": false
+  },
+  {
+    "slug": "tacos",
+    "alt": "Tacos in a holder with avocado, coriander and pickled vegetables",
+    "w": 1024,
+    "h": 683,
+    "portrait": false
+  },
+  {
+    "slug": "bao",
+    "alt": "A folded bao with something fried, slaw and a red sauce",
+    "w": 1024,
+    "h": 683,
+    "portrait": false
+  },
+  {
+    "slug": "carpaccio",
+    "alt": "Thinly sliced beef with rocket and shaved parmesan in a patterned blue bowl",
+    "w": 1024,
+    "h": 683,
+    "portrait": false
+  },
+  {
+    "slug": "sprouts",
+    "alt": "Brussels sprouts with bacon, parmesan, breadcrumb and scallion",
+    "w": 1024,
+    "h": 683,
+    "portrait": false
+  },
+  {
+    "slug": "cocktail-rim",
+    "alt": "A cocktail with a spiced rim, bottles behind the bar",
+    "w": 1024,
+    "h": 683,
+    "portrait": false
+  },
+  {
+    "slug": "cocktail-coupe",
+    "alt": "A pale cocktail served up in a coupe",
+    "w": 1024,
+    "h": 683,
+    "portrait": false
+  },
+  {
+    "slug": "storefront",
+    "alt": "The Water Street storefront at night, lit from inside",
+    "w": 1600,
+    "h": 1066,
+    "portrait": false
+  }
+]

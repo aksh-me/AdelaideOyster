@@ -83,7 +83,9 @@ All of it needs replacing:
 - [x] ~~Rating~~ — now real: 4.5 across 886 Google reviews, sourced and dated.
 - [ ] **Menu prices are invented.** Plausible for St. John's, entirely fabricated.
 - [ ] **The Newfoundland oyster farm name is a placeholder.**
-- [ ] **Photography is licensed stock** — see `public/stock/CREDITS.md`.
+- [x] ~~Photography is licensed stock~~ — now the client's own, pulled from
+      their gallery page. Two gaps remain, listed in `public/stock/CREDITS.md`:
+      a full room with people in it, and a long table for private events.
 - [ ] Review quotes are deliberately empty. They get copied verbatim with
       attribution and a link, or they do not appear. See
       `src/payload/collections/Reviews.ts`.
@@ -93,5 +95,5 @@ All of it needs replacing:
 
 ## Licence
 
-Private client work. Stock imagery is Unsplash-licensed — provenance and
-rejection notes in `public/stock/CREDITS.md`.
+Private client work. All photography belongs to the restaurant — provenance and
+what was deliberately excluded in `public/stock/CREDITS.md`.
