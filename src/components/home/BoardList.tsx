@@ -53,7 +53,7 @@ export function BoardList({ oysters }: { oysters: BoardOyster[] }) {
       <section
         aria-labelledby="board-heading"
         style={{
-          backgroundColor: 'var(--color-sand)',
+          backgroundColor: 'var(--color-surface)',
           borderBlock: '1px solid var(--color-hairline)',
         }}
       >
@@ -98,7 +98,7 @@ export function BoardList({ oysters }: { oysters: BoardOyster[] }) {
     <section
       aria-labelledby="board-heading"
       style={{
-        backgroundColor: 'var(--color-sand)',
+        backgroundColor: 'var(--color-surface)',
         borderBlock: '1px solid var(--color-hairline)',
       }}
     >

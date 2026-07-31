@@ -25,6 +25,9 @@ export type FormState = {
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
+/** Every page allowed to submit an enquiry. See the note in submitEnquiry. */
+const SOURCES = ['/private-events', '/contact'] as const
+
 function clean(value: FormDataEntryValue | null, max = 500): string {
   return typeof value === 'string' ? value.trim().slice(0, max) : ''
 }
@@ -46,6 +49,14 @@ export async function submitEnquiry(
   const kind = clean(formData.get('kind'), 40) || 'group'
   const guestsRaw = clean(formData.get('guests'), 10)
   const eventDate = clean(formData.get('eventDate'), 40)
+
+  // Whitelisted, never taken as given. `source` arrives in the payload so one
+  // form component can serve several routes, which also means anyone can POST
+  // an arbitrary string into a field the owner reads in the admin panel.
+  const claimedSource = clean(formData.get('source'), 40)
+  const source = (SOURCES as readonly string[]).includes(claimedSource)
+    ? claimedSource
+    : '/private-events'
 
   const errors: Record<string, string> = {}
   if (name.length < 2) errors.name = 'Tell us who you are.'
@@ -72,7 +83,7 @@ export async function submitEnquiry(
         guests,
         eventDate: eventDate || undefined,
         status: 'new',
-        source: '/private-events',
+        source,
       },
     })
     return {

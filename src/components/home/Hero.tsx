@@ -123,7 +123,7 @@ export function Hero({
                 color: 'var(--color-stone)',
               }}
             >
-              <span style={{ fontWeight: 600, color: 'var(--color-ink)' }}>
+              <span style={{ fontWeight: 600, color: 'var(--color-text)' }}>
                 On ice tonight —{' '}
               </span>
               {varietals.slice(0, 3).join(', ')}

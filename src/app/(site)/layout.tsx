@@ -29,8 +29,8 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: PALETTE.bone,
-  colorScheme: 'light',
+  themeColor: PALETTE.ground,
+  colorScheme: 'dark',
 }
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {

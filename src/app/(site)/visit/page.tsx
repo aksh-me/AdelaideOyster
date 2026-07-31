@@ -101,7 +101,7 @@ export default async function VisitPage() {
 
       <section
         aria-labelledby="getting-here"
-        style={{ backgroundColor: 'var(--color-sand)', borderBlock: '1px solid var(--color-hairline)' }}
+        style={{ backgroundColor: 'var(--color-surface)', borderBlock: '1px solid var(--color-hairline)' }}
       >
         <div className="shell section-y">
           <div className="grid-adelaide">

@@ -270,7 +270,7 @@ export function StoryTeaser({ localGrown }: { localGrown: string[] }) {
               {localGrown.length > 0 && (
                 <>
                   {' '}
-                  <span style={{ color: 'var(--color-ink)', fontWeight: 600 }}>
+                  <span style={{ color: 'var(--color-text)', fontWeight: 600 }}>
                     {localGrown.join(' and ')} {localGrown.length === 1 ? 'is' : 'are'} on ice tonight.
                   </span>
                 </>

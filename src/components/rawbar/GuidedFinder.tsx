@@ -121,7 +121,7 @@ export function GuidedFinder({ oysters }: { oysters: BoardOyster[] }) {
                 <li
                   key={o.id}
                   style={{
-                    backgroundColor: 'var(--color-bone)',
+                    backgroundColor: 'var(--color-surface)',
                     border: '1px solid var(--color-hairline)',
                     borderRadius: 'var(--radius-sm)',
                     padding: '1.25rem',
@@ -183,8 +183,8 @@ function Choice({
                 paddingInline: '1rem',
                 borderRadius: 'var(--radius-pill)',
                 border: `1px solid ${on ? 'var(--color-persimmon)' : 'var(--color-hairline)'}`,
-                backgroundColor: on ? 'var(--color-persimmon)' : 'var(--color-bone)',
-                color: on ? 'var(--color-bone)' : 'var(--color-ink)',
+                backgroundColor: on ? 'var(--color-persimmon)' : 'var(--color-surface)',
+                color: on ? 'var(--color-ground)' : 'var(--color-text)',
                 fontSize: 'var(--text-small)',
                 fontWeight: 600,
                 transition: 'background-color var(--duration-fast) var(--ease-out)',

@@ -36,7 +36,7 @@ export default async function RawBarPage() {
 
       <section
         aria-labelledby="merroir-heading"
-        style={{ backgroundColor: 'var(--color-sand)', borderBlock: '1px solid var(--color-hairline)' }}
+        style={{ backgroundColor: 'var(--color-surface)', borderBlock: '1px solid var(--color-hairline)' }}
       >
         <div className="shell section-y">
           <div className="grid-adelaide">

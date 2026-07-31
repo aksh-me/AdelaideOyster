@@ -1,13 +1,16 @@
 /* ==========================================================================
-   TEXTURE v2 — paper, not noise
+   TEXTURE v3 — paper, not noise
 
-   The anti-generative work is different on a light ground. v1 fought flatness
-   with a dark grain overlay. Here it is a barely-there warm paper tooth on
-   sand surfaces, plus a single unified grade so that a photo library
-   assembled from mixed sources — stock now, the client's own later — reads as
-   one thing.
+   The tooth and the grade both had to be re-tuned for a dark ground, and in
+   opposite directions.
 
-   That grade is doing brand work. It is what makes borrowed images feel owned.
+   The paper layer was `multiply` at 3.5%, which on a near-black page does
+   almost nothing — multiplying against darkness has no room to work. It is
+   `screen` now, and lighter still, so it reads as film grain rather than as
+   dirt.
+
+   The grade came DOWN. A dark-adapted eye reads the old +2% brightness as
+   blown, and the photographs here are already low-key.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -23,18 +26,20 @@
   inset: 0;
   z-index: 9999;
   pointer-events: none;
-  opacity: 0.035;
-  mix-blend-mode: multiply;
+  opacity: 0.022;
+  mix-blend-mode: screen;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 180px 180px;
 }
 
 /* --------------------------------------------------------------------------
    THE GRADE
-   Deliberately gentle. v1 crushed blacks and desaturated hard, which suited a
-   candlelit room. Bright and appetising wants the opposite: open highlights,
-   warmth lifted slightly, saturation just under natural so food reads as food
-   rather than as a filter.
+   Still gentle, and still doing brand work — it is what makes a library shot
+   by different people on different nights read as one room. But the lift is
+   gone: on a dark page the surrounding value is low, the eye adapts to it,
+   and the same +2% brightness that looked appetising on bone looks washed
+   here. Saturation comes up very slightly instead, which is what keeps food
+   reading as food when everything around it is near-black.
    -------------------------------------------------------------------------- */
 
 .graded {
@@ -47,7 +52,7 @@
 .graded > img,
 .graded > video,
 .graded > picture > img {
-  filter: saturate(0.96) contrast(1.02) brightness(1.02);
+  filter: saturate(1.02) contrast(1.03) brightness(0.99);
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -65,9 +70,11 @@
   opacity: 0.06;
 }
 
-/* Full-bleed imagery that must carry white text sits on a sea wash instead of
-   a black scrim — a grey scrim on a warm photo is the fastest way to make it
-   look like stock. */
+/* Full-bleed imagery that must carry light text. The wash is the page's own
+   warm near-black rather than a neutral scrim — a grey scrim on a warm photo
+   is the fastest way to make it look like stock, and using the ground colour
+   also lets the band dissolve into the page instead of ending at a hard
+   edge. */
 .graded-band::before {
   content: '';
   position: absolute;
@@ -76,8 +83,8 @@
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    color-mix(in oklab, var(--color-sea) 10%, transparent) 0%,
-    color-mix(in oklab, var(--color-sea) 55%, transparent) 100%
+    color-mix(in oklab, var(--color-ground) 15%, transparent) 0%,
+    color-mix(in oklab, var(--color-ground) 62%, transparent) 100%
   );
 }
 
@@ -93,7 +100,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--color-sand);
+  background-color: var(--color-surface);
   border: 1px dashed var(--color-hairline);
   border-radius: var(--radius-md);
   color: var(--color-stone);

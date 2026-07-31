@@ -14,4 +14,5 @@ export const ROUTES = [
   { href: '/gallery', label: 'Gallery' },
   { href: '/private-events', label: 'Private Events' },
   { href: '/visit', label: 'Visit' },
+  { href: '/contact', label: 'Contact' },
 ] as const

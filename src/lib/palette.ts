@@ -1,65 +1,76 @@
 /**
- * BONE & PERSIMMON — v2 palette.
+ * INK & EMBER — v3 palette. Dark, at the client's request.
  *
- * Replaces "Candlelit Brass". That system was dark-dominant, and the client's
- * verdict was that it was not readable. Two things went wrong there and both
- * are structurally prevented here:
+ * v1 was also dark and was rejected as "not readable", so the important thing
+ * to be clear about is what actually went wrong there, because it was not the
+ * darkness:
  *
  *   1. A colour rated "fill only" on the specimen page was then used for 11px
  *      body text in six places, at 3.2:1. Here exactly ONE token is barred
  *      from text, it is named `hairline` so it cannot be reached for by
  *      accident, and the specimen fails loudly if it is ever used as type.
  *
- *   2. Hover states brightened. On a light ground brightening drops label
- *      contrast — the first persimmon considered here computed to 3.62:1 and
- *      was discarded. On this palette hover goes DARKER.
+ *   2. Type was 11px in a condensed display face. That rule lives in
+ *      tokens.css and is unchanged by the theme.
+ *
+ * What DID have to change going dark is the direction of every hover and the
+ * pairing on the accent. #C43C18 — the light build's persimmon — computes
+ * 2.8:1 on this ground and fails as text outright. The ember replaces it, and
+ * because the ember is bright, a filled button now takes a GROUND-coloured
+ * label rather than a bone one: 6.13:1 instead of 2.77:1.
  *
  * tokens.css is the source of truth for rendering; this is the source of truth
  * for anything that reasons about colour. The specimen page catches drift.
  */
 export const PALETTE = {
   /* --- Grounds ---------------------------------------------------------- */
-  bone: '#F7F3EC', // primary ground — warm, never pure white
-  sand: '#EDE5D8', // cards, raised surfaces, secondary bands
+  ground: '#14110F', // the page — warm near-black, never #000
+  surface: '#221D1A', // cards, fields, raised bands
+  shade: '#0C0A09', // scrims and overlays — deeper than the page
 
-  /* --- Text on light ---------------------------------------------------- */
-  ink: '#241F1B', // primary text — warm charcoal, not black
-  stone: '#5C544C', // secondary text
+  /* --- Text on the ground ----------------------------------------------- */
+  text: '#F4EFE6', // primary type
+  stone: '#B0A497', // secondary type
 
-  /* --- Contrast band ---------------------------------------------------- */
-  sea: '#0E3B3F', // full-width dark bands — punctuation, not the page
+  /* --- The light material ------------------------------------------------
+     No longer the page. This is what sits ON dark things: button labels,
+     type inside the sea band, lightbox captions. */
+  bone: '#F7F3EC',
+
+  /* --- Contrast band ----------------------------------------------------- */
+  sea: '#0F4348', // the one cool surface in a warm system
   mist: '#9DB3AE', // secondary text ON sea
 
-  /* --- Accent ----------------------------------------------------------- */
-  persimmon: '#C43C18', // CTA fill and accent text
-  persimmonDeep: '#A93214', // hover — darker, never brighter
+  /* --- Accent ------------------------------------------------------------ */
+  persimmon: '#EE6C3C', // CTA fill and accent text
+  persimmonLift: '#F5875C', // hover — BRIGHTER, away from the ground
 
-  /* --- Status ----------------------------------------------------------- */
-  kelp: '#1E6B4F', // open
-  rust: '#8A4B32', // closed — warm, states a fact, not an alarm
+  /* --- Status ------------------------------------------------------------ */
+  kelp: '#5FC79A', // open
+  rust: '#D9906B', // closed — warm, states a fact, not an alarm
 
-  /* --- Non-text --------------------------------------------------------- */
-  hairline: '#D8CFC0', // borders and rules ONLY — never type
+  /* --- Non-text ---------------------------------------------------------- */
+  hairline: '#3A322B', // borders and rules ONLY — never type
 } as const
 
 export type PaletteKey = keyof typeof PALETTE
 
 /** Grounds. Measuring these against themselves is meaningless. */
-export const GROUNDS: PaletteKey[] = ['bone', 'sand', 'sea']
+export const GROUNDS: PaletteKey[] = ['ground', 'surface', 'shade', 'sea']
 
-/** Legal as text on the light ground. Every one must clear 4.5:1. */
-export const TEXT_ON_BONE: PaletteKey[] = [
-  'ink',
+/** Legal as text on the page ground. Every one must clear 4.5:1. */
+export const TEXT_ON_GROUND: PaletteKey[] = [
+  'text',
   'stone',
-  'sea',
+  'bone',
   'persimmon',
-  'persimmonDeep',
+  'persimmonLift',
   'kelp',
   'rust',
 ]
 
 /** Legal as text on the sea band. */
-export const TEXT_ON_SEA: PaletteKey[] = ['bone', 'sand', 'mist']
+export const TEXT_ON_SEA: PaletteKey[] = ['bone', 'text', 'mist']
 
 /**
  * Barred from text at any size. The entire v1 readability failure lives in

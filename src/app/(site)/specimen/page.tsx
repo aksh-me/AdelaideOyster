@@ -4,7 +4,7 @@ import { TYPE_STATUS } from '../../fonts'
 import { Swatches, RegressionPanel } from './Swatches'
 
 export const metadata: Metadata = {
-  title: 'Design System — Bone & Persimmon',
+  title: 'Design System — Ink & Ember',
   robots: { index: false, follow: false },
 }
 
@@ -39,7 +39,7 @@ export default function SpecimenPage() {
         <Components />
       </Section>
 
-      <Section n="05" title="On the sea band" note="Dark is punctuation, not the page.">
+      <Section n="05" title="On the sea band" note="The one cool surface in a warm system.">
         <SeaBand />
       </Section>
     </main>
@@ -52,7 +52,7 @@ function Header() {
   return (
     <header style={{ paddingBlockEnd: '4rem' }}>
       <p className="label" style={{ color: PALETTE.persimmon }}>
-        The Adelaide Oyster House · Design system v2
+        The Adelaide Oyster House · Design system v3
       </p>
       <h1
         style={{
@@ -62,7 +62,7 @@ function Header() {
           marginTop: '1.5rem',
         }}
       >
-        Bone &amp; Persimmon
+        Ink &amp; Ember
       </h1>
       <p
         className="measure"
@@ -73,10 +73,12 @@ function Header() {
           marginTop: '1.5rem',
         }}
       >
-        Warm, bright and photography-led, replacing the dark editorial direction
-        that was rejected. Legibility is the first principle here rather than an
-        afterthought — nothing you read sits below 15px, and no text anywhere is
-        below 4.5:1.
+        Dark, warm and photography-led. v1 was dark too and was rejected as
+        &ldquo;not readable&rdquo; — so the point of this page is to show that
+        the darkness was never the defect. Same near-black ground; 11px type,
+        display-face UI and 3.2:1 body copy all gone. Nothing you read sits
+        below 15px and no text anywhere is below 4.5:1. The regression table
+        below carries the numbers.
       </p>
     </header>
   )
@@ -371,8 +373,8 @@ function SeaBand() {
         className="measure"
         style={{ fontSize: 'var(--text-body)', color: PALETTE.mist, marginTop: '1rem' }}
       >
-        Bone on sea computes to 11.0:1 and mist to 5.5:1, so both clear AA
-        comfortably. Persimmon is deliberately not used for text here — against
+        Bone on sea computes to 9.9:1 and mist to 5.0:1, so both clear AA
+        comfortably. The ember is deliberately not used for text here — against
         sea it sits too close in value, so the call to action inverts instead.
       </p>
       <button className="btn btn-on-sea" style={{ marginTop: '1.75rem' }}>

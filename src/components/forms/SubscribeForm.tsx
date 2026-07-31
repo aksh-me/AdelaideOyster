@@ -40,7 +40,10 @@ export function SubscribeForm() {
           aria-invalid={state.errors?.email ? true : undefined}
           aria-describedby={state.errors?.email ? 'footer-email-error' : undefined}
           className="field"
-          style={{ flex: '1 1 14rem', backgroundColor: 'var(--color-bone)' }}
+          /* Recessed, not raised. Inside the sea band a warm surface reads
+             muddy against the cool ground, so the field drops to the page
+             colour instead. */
+          style={{ flex: '1 1 14rem', backgroundColor: 'var(--color-ground)' }}
         />
         <Submit />
       </form>

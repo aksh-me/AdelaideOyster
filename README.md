@@ -71,16 +71,30 @@ like a bug.
 
 ## Design system
 
-Palette **Bone & Persimmon**, typography **Fraunces + Instrument Sans**, both
-open-source. `/specimen` computes every contrast ratio live from the tokens, so
-a palette edit that breaks accessibility fails visibly on reload.
+Palette **Ink & Ember** — dark, at the client's request — typography
+**Fraunces + Instrument Sans**, both open-source. `/specimen` computes every
+contrast ratio live from the tokens, so a palette edit that breaks
+accessibility fails visibly on reload.
 
-Three rules the system enforces:
+**On going dark.** v1 was dark and was rejected as "not readable", so the
+regression table on `/specimen` exists to show what actually went wrong there:
+11px type, a condensed display face doing UI work, and body copy at 3.2:1. The
+ground is the same near-black; every one of those failures is fixed. Nothing on
+the site is below 4.5:1 and most of it is AAA.
+
+Four rules the system enforces:
 
 1. Nothing you read sits below 15px. 13px exists for short labels only.
 2. The display face never sets UI — no nav, buttons, labels or form fields.
 3. No text below 4.5:1 anywhere. `--color-hairline` is barred from text and
    `/specimen` asserts it rather than labelling it.
+4. Hover moves *away* from the ground — brighter here, darker on a light
+   theme. A filled control whose label washes out on hover is the same bug
+   either way.
+
+Token names are roles, not colours: `--color-ground`, `--color-surface`,
+`--color-text`, `--color-stone`. Restoring a light theme is a matter of
+re-pointing those four plus the accent — the components do not care.
 
 ## Before this goes live
 

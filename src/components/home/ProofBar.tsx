@@ -32,7 +32,7 @@ export function ProofBar({
   return (
     <section
       aria-label="At a glance"
-      style={{ backgroundColor: 'var(--color-sand)', borderBlock: '1px solid var(--color-hairline)' }}
+      style={{ backgroundColor: 'var(--color-surface)', borderBlock: '1px solid var(--color-hairline)' }}
     >
       <div className="shell" style={{ paddingBlock: '2rem' }}>
         <dl

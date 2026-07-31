@@ -76,13 +76,18 @@ export function MerroirMap({ oysters }: { oysters: BoardOyster[] }) {
             )
           })}
 
-          {/* The room */}
-          <circle cx={venue.x} cy={venue.y} r="6" fill="var(--color-sea)" />
-          <circle cx={venue.x} cy={venue.y} r="14" fill="none" stroke="var(--color-sea)" strokeWidth="1" opacity="0.5" />
+          {/* The room. Mist rather than sea: the sea token is a background
+              colour and computes 1.7:1 against the ground, so on a dark map
+              the one mark that has to be findable was the one that vanished. */}
+          <circle cx={venue.x} cy={venue.y} r="6" fill="var(--color-mist)" />
+          <circle cx={venue.x} cy={venue.y} r="14" fill="none" stroke="var(--color-mist)" strokeWidth="1" opacity="0.5" />
+          {/* St. John's is the easternmost point on this map, so the label has
+              to run back into the frame or it clips at the viewBox edge. */}
           <text
-            x={venue.x + 20}
+            x={venue.x - 20}
             y={venue.y + 5}
-            fill="var(--color-ink)"
+            textAnchor="end"
+            fill="var(--color-text)"
             fontSize="13"
             fontWeight="600"
             style={{ fontFamily: 'var(--font-ui)' }}
@@ -111,7 +116,7 @@ export function MerroirMap({ oysters }: { oysters: BoardOyster[] }) {
                   cx={p.x}
                   cy={p.y}
                   r={on ? 7 : 5}
-                  fill={o.localGrown ? 'var(--color-persimmon)' : 'var(--color-ink)'}
+                  fill={o.localGrown ? 'var(--color-persimmon)' : 'var(--color-text)'}
                 />
                 {on && (
                   <circle cx={p.x} cy={p.y} r="13" fill="none" stroke="var(--color-persimmon)" strokeWidth="1.5" />
@@ -160,7 +165,7 @@ export function MerroirMap({ oysters }: { oysters: BoardOyster[] }) {
                   borderRadius: 'var(--radius-pill)',
                   border: `1px solid ${active === o.id ? 'var(--color-persimmon)' : 'var(--color-hairline)'}`,
                   fontSize: 'var(--text-small)',
-                  color: active === o.id ? 'var(--color-persimmon)' : 'var(--color-ink)',
+                  color: active === o.id ? 'var(--color-persimmon)' : 'var(--color-text)',
                   backgroundColor: 'transparent',
                 }}
               >

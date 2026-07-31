@@ -51,7 +51,7 @@ export function SiteHeader({ statusLabel, isOpen }: { statusLabel: string; isOpe
     <header
       className="site-header sticky top-0 z-50"
       style={{
-        backgroundColor: 'var(--color-bone)',
+        backgroundColor: 'var(--color-ground)',
         borderBottom: scrolled ? '1px solid var(--color-hairline)' : '1px solid transparent',
         transition: 'border-color var(--duration-base) var(--ease-out)',
       }}
@@ -80,7 +80,7 @@ export function SiteHeader({ statusLabel, isOpen }: { statusLabel: string; isOpe
                 className="tap sweep"
                 style={{
                   fontSize: 'var(--text-small)',
-                  color: active ? 'var(--color-persimmon)' : 'var(--color-ink)',
+                  color: active ? 'var(--color-persimmon)' : 'var(--color-text)',
                 }}
               >
                 {r.label}

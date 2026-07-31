@@ -70,9 +70,11 @@
   grid-template-rows: 1fr auto;
   place-items: center;
   padding: clamp(1rem, 4vw, 3rem);
-  /* Ink rather than black: a neutral black under a warm photograph reads as
-     grey. The site's darkest value keeps the temperature consistent. */
-  background: color-mix(in oklab, var(--color-ink) 98%, transparent);
+  /* --color-shade, not the page ground: the lightbox has to read as deeper
+     than the page it covers, and on a dark site those are only a few percent
+     apart. Never neutral black — a cold scrim over a warm photograph reads
+     grey. */
+  background: color-mix(in oklab, var(--color-shade) 97%, transparent);
   cursor: zoom-out;
 }
 

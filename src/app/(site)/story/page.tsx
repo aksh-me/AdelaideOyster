@@ -109,7 +109,7 @@ export default async function StoryPage() {
       <section
         aria-label="The board, by the numbers"
         style={{
-          backgroundColor: 'var(--color-sand)',
+          backgroundColor: 'var(--color-surface)',
           borderBlock: '1px solid var(--color-hairline)',
         }}
       >

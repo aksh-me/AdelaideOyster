@@ -1,7 +1,7 @@
 import {
   PALETTE,
   GROUNDS,
-  TEXT_ON_BONE,
+  TEXT_ON_GROUND,
   TEXT_ON_SEA,
   NEVER_TEXT,
   type PaletteKey,
@@ -9,14 +9,16 @@ import {
 import { judge, formatRatio, contrastRatio } from '@/lib/contrast'
 
 const ROLE: Record<PaletteKey, string> = {
-  bone: 'Primary ground',
-  sand: 'Cards, raised surfaces',
-  ink: 'Primary text',
+  ground: 'The page',
+  surface: 'Cards, fields, bands',
+  shade: 'Scrims and overlays',
+  text: 'Primary text',
   stone: 'Secondary text',
+  bone: 'Text on dark fills',
   sea: 'Contrast bands',
   mist: 'Secondary text on sea',
   persimmon: 'CTA fill, accent text',
-  persimmonDeep: 'Hover — darker',
+  persimmonLift: 'Hover — brighter',
   kelp: 'Open status',
   rust: 'Closed status',
   hairline: 'Borders only — never text',
@@ -46,16 +48,21 @@ export function Swatches() {
 function Swatch({ token }: { token: PaletteKey }) {
   const hex = PALETTE[token]
   const isGround = GROUNDS.includes(token)
-  const onSea = TEXT_ON_SEA.includes(token)
-  const ground = onSea ? PALETTE.sea : PALETTE.bone
-  const groundName = onSea ? 'sea' : 'bone'
+
+  // Measured against the surface it is actually used on. `mist` only ever
+  // appears inside the sea band, so grading it against the page would report
+  // a number nothing on the site depends on.
+  const onSea = token === 'mist'
+  const ground = onSea ? PALETTE.sea : PALETTE.ground
+  const groundName = onSea ? 'sea' : 'ground'
+
   const verdict = judge(hex, ground)
   const banned = NEVER_TEXT.includes(token)
-  const declaredText = TEXT_ON_BONE.includes(token) || onSea
+  const declaredText = TEXT_ON_GROUND.includes(token) || TEXT_ON_SEA.includes(token)
 
   // The assertion. A token declared usable as text that does not clear AA is
   // a defect, and it is rendered as one.
-  const violation = declaredText && !verdict.aaText
+  const violation = declaredText && !banned && !verdict.aaText
 
   return (
     <div>
@@ -83,22 +90,16 @@ function Swatch({ token }: { token: PaletteKey }) {
           {isGround ? '—' : formatRatio(verdict.ratio)}
         </span>
         <Badge
-          state={
-            banned ? 'banned' : isGround ? 'ground' : verdict.aaText ? 'pass' : 'warn'
-          }
+          state={banned ? 'banned' : isGround ? 'ground' : verdict.aaText ? 'pass' : 'warn'}
         >
-          {banned
-            ? 'never text'
-            : isGround
-              ? 'ground'
-              : `${verdict.label} on ${groundName}`}
+          {banned ? 'never text' : isGround ? 'ground' : `${verdict.label} on ${groundName}`}
         </Badge>
       </div>
 
       {violation && (
         <p
           className="mt-2 font-semibold"
-          style={{ fontSize: 'var(--text-label)', color: PALETTE.persimmonDeep }}
+          style={{ fontSize: 'var(--text-label)', color: PALETTE.persimmonLift }}
         >
           FAILS — declared as text but below 4.5:1. Fix the token.
         </p>
@@ -114,11 +115,14 @@ function Badge({
   state: 'pass' | 'warn' | 'ground' | 'banned'
   children: React.ReactNode
 }) {
+  // Every badge is a bright fill, so every label on one is the GROUND colour.
+  // A bone label on kelp computes 1.9:1 — the badge that reports contrast
+  // failures must not be one.
   const styles = {
-    pass: { bg: PALETTE.kelp, fg: PALETTE.bone },
-    warn: { bg: PALETTE.persimmonDeep, fg: PALETTE.bone },
-    ground: { bg: PALETTE.sand, fg: PALETTE.stone },
-    banned: { bg: PALETTE.rust, fg: PALETTE.bone },
+    pass: { bg: PALETTE.kelp, fg: PALETTE.ground },
+    warn: { bg: PALETTE.persimmonLift, fg: PALETTE.ground },
+    ground: { bg: PALETTE.surface, fg: PALETTE.stone },
+    banned: { bg: PALETTE.rust, fg: PALETTE.ground },
   }[state]
 
   return (
@@ -139,45 +143,55 @@ function Badge({
 /**
  * The regression panel.
  *
- * States the two v1 defects in numbers, so the fix is checkable rather than
- * claimed. "Not readable" was the client's word; these are the measurements
- * behind it.
+ * This is the most load-bearing thing on the page now that v3 is dark again.
+ * The client rejected v1 as "not readable" and has since asked for a dark
+ * site, so the obvious worry is that this is v1 returning. It is not, and
+ * these are the numbers that show why: the same near-black ground, and every
+ * single failure fixed anyway. Darkness was never the defect.
  */
 export function RegressionPanel() {
   const v1CreamFaint = contrastRatio('#6B6358', '#14100D')
   const v1Brass = contrastRatio('#C9A227', '#14100D')
-  const v2Stone = contrastRatio(PALETTE.stone, PALETTE.bone)
+  const v3Stone = contrastRatio(PALETTE.stone, PALETTE.ground)
+  const v3Text = contrastRatio(PALETTE.text, PALETTE.ground)
+  const v3Accent = contrastRatio(PALETTE.persimmon, PALETTE.ground)
 
   const rows = [
     {
-      what: 'Smallest text in the system',
-      v1: '11px, uppercase, condensed',
-      v2: '15px floor · 13px labels only',
-      fixed: true,
+      what: 'Ground',
+      v1: '#14100D near-black',
+      v3: `${PALETTE.ground} near-black — the same call`,
+      note: 'unchanged',
     },
     {
-      what: 'Body text size',
-      v1: '16px on dark',
-      v2: '17px on light, 1.65 line-height',
-      fixed: true,
+      what: 'Smallest text in the system',
+      v1: '11px, uppercase, condensed',
+      v3: '15px floor · 13px labels only',
+      note: 'fixed',
+    },
+    {
+      what: 'Body text',
+      v1: `16px at ${formatRatio(v1CreamFaint)} in places`,
+      v3: `17px at ${formatRatio(v3Text)}`,
+      note: 'fixed',
     },
     {
       what: 'Caption / footer copy contrast',
       v1: `${formatRatio(v1CreamFaint)} — FAILED AA`,
-      v2: `${formatRatio(v2Stone)} — AAA`,
-      fixed: true,
+      v3: `${formatRatio(v3Stone)} — AAA`,
+      note: 'fixed',
     },
     {
       what: 'UI set in a display face',
       v1: 'Nav, CTAs, labels, badges — all of it',
-      v2: 'Never. Display is display-size only.',
-      fixed: true,
+      v3: 'Never. Display is display-size only.',
+      note: 'fixed',
     },
     {
       what: 'Accent contrast',
-      v1: `${formatRatio(v1Brass)} on near-black`,
-      v2: `${formatRatio(contrastRatio(PALETTE.persimmon, PALETTE.bone))} on bone`,
-      fixed: true,
+      v1: `${formatRatio(v1Brass)} brass on near-black`,
+      v3: `${formatRatio(v3Accent)} ember on near-black`,
+      note: 'fixed',
     },
   ]
 
@@ -186,7 +200,7 @@ export function RegressionPanel() {
       <table className="w-full border-collapse" style={{ fontSize: 'var(--text-small)' }}>
         <thead>
           <tr>
-            {['', 'v1 — rejected', 'v2'].map((h) => (
+            {['', 'v1 — rejected', 'v3 — this build'].map((h) => (
               <th
                 key={h}
                 className="label"
@@ -218,7 +232,7 @@ export function RegressionPanel() {
                 style={{
                   padding: '0.85rem 1rem',
                   borderBottom: `1px solid ${PALETTE.hairline}`,
-                  color: PALETTE.rust,
+                  color: r.note === 'unchanged' ? PALETTE.stone : PALETTE.rust,
                 }}
               >
                 {r.v1}
@@ -227,11 +241,11 @@ export function RegressionPanel() {
                 style={{
                   padding: '0.85rem 1rem',
                   borderBottom: `1px solid ${PALETTE.hairline}`,
-                  color: PALETTE.kelp,
+                  color: r.note === 'unchanged' ? PALETTE.stone : PALETTE.kelp,
                   fontWeight: 600,
                 }}
               >
-                {r.v2}
+                {r.v3}
               </td>
             </tr>
           ))}

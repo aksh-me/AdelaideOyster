@@ -43,7 +43,7 @@ export default function GalleryPage() {
 
       <section
         style={{
-          backgroundColor: 'var(--color-sand)',
+          backgroundColor: 'var(--color-surface)',
           borderBlock: '1px solid var(--color-hairline)',
         }}
       >

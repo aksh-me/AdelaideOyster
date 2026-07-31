@@ -86,7 +86,7 @@ export function MenuBoard({
           position: 'sticky',
           top: 'var(--header-h, 4.5rem)',
           zIndex: 20,
-          backgroundColor: 'var(--color-bone)',
+          backgroundColor: 'var(--color-ground)',
           borderBottom: '1px solid var(--color-hairline)',
         }}
       >
@@ -108,7 +108,7 @@ export function MenuBoard({
                       borderRadius: 'var(--radius-pill)',
                       border: `1px solid ${on ? 'var(--color-persimmon)' : 'var(--color-hairline)'}`,
                       backgroundColor: on ? 'var(--color-persimmon)' : 'transparent',
-                      color: on ? 'var(--color-bone)' : 'var(--color-ink)',
+                      color: on ? 'var(--color-ground)' : 'var(--color-text)',
                       fontSize: 'var(--text-small)',
                       fontWeight: 600,
                     }}

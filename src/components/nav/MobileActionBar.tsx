@@ -26,7 +26,7 @@ export function MobileActionBar() {
       aria-label="Quick actions"
       className="fixed inset-x-0 bottom-0 z-40 lg:hidden"
       style={{
-        backgroundColor: 'var(--color-bone)',
+        backgroundColor: 'var(--color-ground)',
         borderTop: '1px solid var(--color-hairline)',
         boxShadow: 'var(--shadow-2)',
         paddingBottom: 'env(safe-area-inset-bottom, 0px)',
@@ -58,7 +58,7 @@ function Item({
   const style = {
     fontSize: 'var(--text-small)',
     fontWeight: 600,
-    color: accent ? 'var(--color-persimmon)' : 'var(--color-ink)',
+    color: accent ? 'var(--color-persimmon)' : 'var(--color-text)',
   }
 
   if (external || href.startsWith('tel:')) {

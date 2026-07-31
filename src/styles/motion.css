@@ -380,7 +380,7 @@ label.chip:active {
   background: none;
   border: 0;
   cursor: pointer;
-  color: var(--color-ink);
+  color: var(--color-text);
 }
 
 .burger-box {
@@ -438,7 +438,7 @@ label.chip:active {
 
 .sheet {
   overflow: hidden;
-  background-color: var(--color-bone);
+  background-color: var(--color-ground);
   border-top: 1px solid var(--color-hairline);
   transition:
     grid-template-rows 360ms var(--ease-out),
@@ -534,7 +534,7 @@ label.chip:active {
   font-family: var(--font-display);
   font-size: var(--text-h3);
   line-height: 1.2;
-  color: var(--color-ink);
+  color: var(--color-text);
 }
 
 /* Newfoundland marker. A two-letter tag rather than a filled chip — the chip
@@ -561,7 +561,7 @@ label.chip:active {
   font-family: var(--font-ui);
   font-size: var(--text-body);
   font-weight: 600;
-  color: var(--color-ink);
+  color: var(--color-text);
   font-variant-numeric: tabular-nums;
 }
 

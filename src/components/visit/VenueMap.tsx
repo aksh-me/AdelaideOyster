@@ -79,7 +79,7 @@ export function VenueMap({ className = '' }: { className?: string }) {
       ref={ref}
       className={`relative overflow-hidden ${className}`}
       style={{
-        backgroundColor: 'var(--color-sand)',
+        backgroundColor: 'var(--color-surface)',
         border: '1px solid var(--color-hairline)',
         borderRadius: 'var(--radius-md)',
       }}
@@ -174,7 +174,7 @@ function StaticPlate() {
           x="196"
           y="118"
           textAnchor="middle"
-          fill="var(--color-ink)"
+          fill="var(--color-text)"
           fontSize="11"
           fontWeight="600"
           style={{ fontFamily: 'var(--font-ui)' }}

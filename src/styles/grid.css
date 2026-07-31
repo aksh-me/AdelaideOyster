@@ -139,45 +139,50 @@
     color var(--duration-fast) var(--ease-out);
 }
 
+/* The label is the GROUND colour, not bone. The ember reads 6.13:1 against
+   the ground and only 2.77:1 against bone — on a dark palette the accent is
+   bright, so the readable pairing inverts with it. */
 @utility btn-primary {
   background-color: var(--color-persimmon);
-  color: var(--color-bone);
+  color: var(--color-ground);
 
-  /* DARKER on hover. Brightening a filled control on a light ground drops the
-     label below AA — the first accent considered here computed to 3.62:1. */
+  /* BRIGHTER on hover, the mirror of the light build's rule. Darkening a
+     filled control on a dark ground walks its label toward the page. */
   &:hover {
-    background-color: var(--color-persimmon-deep);
+    background-color: var(--color-persimmon-lift);
   }
 }
 
 @utility btn-secondary {
   background-color: transparent;
-  color: var(--color-ink);
-  border-color: var(--color-ink);
+  color: var(--color-text);
+  border-color: var(--color-hairline);
 
   &:hover {
-    background-color: var(--color-ink);
-    color: var(--color-bone);
+    background-color: var(--color-text);
+    color: var(--color-ground);
+    border-color: var(--color-text);
   }
 }
 
-/* For use inside a sea band, where persimmon on sea is too close in value. */
+/* For use inside a sea band, where the ember on sea is too close in value. */
 @utility btn-on-sea {
   background-color: var(--color-bone);
   color: var(--color-sea);
 
   &:hover {
-    background-color: var(--color-sand);
+    background-color: #fff;
   }
 }
 
 /* --------------------------------------------------------------------------
    SURFACES
-   Elevation is a hairline plus a warm, tight shadow — never a big soft blur.
+   On a dark ground elevation is carried by the surface step and the hairline.
+   The shadow is there to detach the edge, not to do the lifting.
    -------------------------------------------------------------------------- */
 
 @utility card {
-  background-color: var(--color-sand);
+  background-color: var(--color-surface);
   border: 1px solid var(--color-hairline);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-1);
@@ -187,12 +192,12 @@
   width: 100%;
   min-height: 3rem;
   padding: 0.75rem 1rem;
-  background-color: var(--color-sand);
+  background-color: var(--color-surface);
   border: 1px solid var(--color-hairline);
   border-radius: var(--radius-sm);
   font-family: var(--font-ui);
   font-size: var(--text-body);
-  color: var(--color-ink);
+  color: var(--color-text);
 
   &::placeholder {
     color: var(--color-stone);
@@ -203,7 +208,9 @@
   }
 }
 
-/* Inverted band. Punctuation between bone sections, never the dominant mode. */
+/* The cool band. On the light build this was the dark punctuation; here it is
+   the one cool surface in a warm system, which is what still makes it read as
+   a band rather than as a slightly different black. */
 @utility band-sea {
   background-color: var(--color-sea);
   color: var(--color-bone);

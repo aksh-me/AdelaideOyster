@@ -96,7 +96,7 @@ export default function PrivateEventsPage() {
       <section
         aria-labelledby="enquiry-heading"
         style={{
-          backgroundColor: 'var(--color-sand)',
+          backgroundColor: 'var(--color-surface)',
           borderBlock: '1px solid var(--color-hairline)',
         }}
       >

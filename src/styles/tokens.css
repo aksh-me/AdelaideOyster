@@ -1,67 +1,90 @@
 /* ==========================================================================
-   THE ADELAIDE OYSTER HOUSE — DESIGN TOKENS v2
-   Palette: "Bone & Persimmon"
+   THE ADELAIDE OYSTER HOUSE — DESIGN TOKENS v3
+   Palette: "Ink & Ember"
 
-   v1 was rejected as "not readable". These are the rules that answer that,
-   and they outrank aesthetics:
+   v3 is DARK, at the client's request. v1 was also dark and was rejected as
+   "not readable" — so this is not a return to v1. What made v1 unreadable was
+   never darkness; it was 11px type, a condensed display face doing UI work,
+   and body copy at 3.2:1. All five rules below carried over intact from the
+   light build, and /specimen still computes every ratio live and fails on
+   reload if a value drifts.
 
-   1. NOTHING YOU READ IS BELOW 15px. v1 set 11px throughout — footer copy,
-      captions, allergen notes, hours. 13px exists for short labels of one to
+   1. NOTHING YOU READ IS BELOW 15px. 13px exists for short labels of one to
       three words only; it never carries a sentence.
 
-   2. THE DISPLAY FACE NEVER SETS UI. v1 put every nav item, CTA, label and
-      badge in an 11px condensed uppercase display face. Display faces go at
-      display size. Fraunces above 1.375rem; everything else Instrument Sans.
+   2. THE DISPLAY FACE NEVER SETS UI. Fraunces above 1.375rem; everything
+      else Instrument Sans.
 
    3. SENTENCE CASE FOR ANYTHING YOU READ. Uppercase is for short labels.
 
-   4. NO TEXT BELOW 4.5:1, ANYWHERE. v1 shipped 3.2:1 body copy in six places.
-      One token — --color-hairline — is barred from text, and /specimen
-      asserts that rather than politely labelling it.
+   4. NO TEXT BELOW 4.5:1, ANYWHERE. One token — --color-hairline — is barred
+      from text, and /specimen asserts that rather than politely labelling it.
 
-   5. HOVER DARKENS, NEVER BRIGHTENS. On a light ground, brightening a filled
-      control drops its label below AA.
+   5. HOVER BRIGHTENS, NEVER DARKENS — inverted from the light build, and for
+      the same underlying reason. On a light ground, brightening a filled
+      control drops its label below AA; on a dark ground, darkening does. The
+      rule was never "darker", it was "away from the ground".
+
+   WHAT DARK CHANGES BESIDES THE VALUES
+   • Body line-height comes down slightly. Light type on a dark ground blooms
+     optically, so the same leading that reads open on bone reads loose here.
+   • Photographs get a fraction less brightness lift. On a dark page the eye
+     is dark-adapted and the old grade read blown out.
+   • The accent had to move. #C43C18 computes 2.8:1 on this ground and fails
+     as text outright, so persimmon became an ember at #EE6C3C.
    ========================================================================== */
 
 @theme {
-  /* --- Grounds ---------------------------------------------------------- */
-  --color-bone: #f7f3ec; /* primary ground — warm, never pure white */
-  --color-sand: #ede5d8; /* cards, raised surfaces, alternating bands */
-
-  /* --- Text on light ----------------------------------------------------
-     ink   14.8:1 on bone (AAA)
-     stone  6.65:1 on bone (AAA)
+  /* --- Grounds -----------------------------------------------------------
+     Warm near-black, never #000. A neutral black under warm photography
+     reads grey, and every photograph on this site is warm.
      -------------------------------------------------------------------- */
-  --color-ink: #241f1b;
-  --color-stone: #5c544c;
+  --color-ground: #14110f; /* the page */
+  --color-surface: #221d1a; /* cards, fields, alternating bands */
+  --color-shade: #0c0a09; /* scrims and overlays — deeper than the page */
+
+  /* --- Text on the ground ------------------------------------------------
+     text   16.4:1 on ground (AAA)
+     stone   7.7:1 on ground (AAA), 7.0:1 on surface
+     -------------------------------------------------------------------- */
+  --color-text: #f4efe6;
+  --color-stone: #b0a497;
+
+  /* --- The light material ------------------------------------------------
+     Bone is no longer the page. It is what sits ON dark things: button
+     labels, text inside the sea band, lightbox captions.
+     -------------------------------------------------------------------- */
+  --color-bone: #f7f3ec;
 
   /* --- Contrast band -----------------------------------------------------
-     Sea is punctuation — roughly every third section — not the page.
-     Dark-dominance is precisely what was rejected.
-     sea   11.0:1 vs bone
-     mist   5.52:1 on sea (secondary text there)
+     On a light build the sea band was punctuation because it was darker than
+     the page. Here it is punctuation because it is LIGHTER and cooler — the
+     only cool surface in a warm system, which is what makes it read as a
+     band rather than as a slightly different black.
+     sea    1.72:1 vs ground — subtle by design, carried by its hairline
+     mist   4.95:1 on sea (secondary text there)
      -------------------------------------------------------------------- */
-  --color-sea: #0e3b3f;
+  --color-sea: #0f4348;
   --color-mist: #9db3ae;
 
   /* --- Accent ------------------------------------------------------------
      Appears once or twice per viewport. Never more.
-     persimmon      4.74:1 on bone (AA) — also the label contrast when the
-                    button is filled and the text is bone
-     persimmon-deep 6.02:1 on bone (AAA) — hover, DARKER
+     persimmon       6.13:1 on ground (AAA) — also the fill, with a
+                     ground-coloured label at the same 6.13:1
+     persimmon-lift  7.61:1 — hover, BRIGHTER. See rule 5.
      -------------------------------------------------------------------- */
-  --color-persimmon: #c43c18;
-  --color-persimmon-deep: #a93214;
+  --color-persimmon: #ee6c3c;
+  --color-persimmon-lift: #f5875c;
 
   /* --- Status ----------------------------------------------------------- */
-  --color-kelp: #1e6b4f; /* open — 5.81:1 */
-  --color-rust: #8a4b32; /* closed — 6.06:1, warm, not an alarm */
+  --color-kelp: #5fc79a; /* open — 9.06:1 */
+  --color-rust: #d9906b; /* closed — 7.30:1, warm, not an alarm */
 
   /* --- Non-text ----------------------------------------------------------
      BORDERS AND RULES ONLY. Never type, at any size. This is the single
      token that caused the v1 readability failure.
      -------------------------------------------------------------------- */
-  --color-hairline: #d8cfc0;
+  --color-hairline: #3a322b;
 
   /* --- Typefaces --------------------------------------------------------
      Both open-source and live. No pending licence, no stand-ins.
@@ -91,7 +114,10 @@
   --text-lede--line-height: 1.55;
 
   --text-body: 1.0625rem; /* 17px — above the 16px floor on purpose */
-  --text-body--line-height: 1.65; /* light grounds need more air than dark */
+  /* 1.6, down from the light build's 1.65. Light type on a dark ground blooms
+     optically — the strokes spread — so identical leading reads looser here.
+     This is a correction, not a preference. */
+  --text-body--line-height: 1.6;
 
   --text-small: 0.9375rem; /* 15px — HARD FLOOR for sentences */
   --text-small--line-height: 1.55;
@@ -106,7 +132,7 @@
   --page-margin: clamp(1.25rem, 5vw, 5rem);
   --grid-gutter: clamp(1rem, 2vw, 1.75rem);
   --measure: 66ch;
-  --shell-max: 82rem; /* tighter than v1's 108rem — light themes want less width */
+  --shell-max: 82rem;
 
   /* --- Radius ------------------------------------------------------------
      v1 was zero-radius throughout and read severe. Warm and approachable
@@ -117,11 +143,13 @@
   --radius-pill: 999px;
 
   /* --- Elevation ---------------------------------------------------------
-     Two levels, warm-tinted from ink, always paired with a hairline. Never
-     the soft blue-grey blur — that is the generative-AI tell.
+     On a dark ground a shadow barely reads — there is nothing darker to cast
+     onto. Elevation here is carried by the SURFACE STEP and the hairline;
+     the shadows are deeper and tighter only so a raised card still detaches
+     at its edge. Never the soft blue-grey blur — that is the generative tell.
      -------------------------------------------------------------------- */
-  --shadow-1: 0 1px 2px rgb(36 31 27 / 0.06), 0 1px 3px rgb(36 31 27 / 0.04);
-  --shadow-2: 0 2px 8px rgb(36 31 27 / 0.08), 0 8px 24px rgb(36 31 27 / 0.05);
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4), 0 1px 3px rgb(0 0 0 / 0.3);
+  --shadow-2: 0 2px 8px rgb(0 0 0 / 0.45), 0 8px 24px rgb(0 0 0 / 0.35);
 
   /* --- Motion ------------------------------------------------------------
      Dialled back from v1. Motion serves the photography now; it is not the
@@ -162,8 +190,12 @@
 
   body {
     margin: 0;
-    background-color: var(--color-bone);
-    color: var(--color-ink);
+    background-color: var(--color-ground);
+    color: var(--color-text);
+    /* Tells the browser to render form controls, scrollbars and the native
+       date picker dark. Without it the enquiry form's date field arrives as a
+       white slab in the middle of a dark card. */
+    color-scheme: dark;
     font-family: var(--font-ui);
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
@@ -172,12 +204,14 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* Ground, not bone: the ember is bright enough that a light label on it
+     computes 2.77:1. Dark-on-accent is the readable pairing here. */
   ::selection {
     background-color: var(--color-persimmon);
-    color: var(--color-bone);
+    color: var(--color-ground);
   }
 
-  /* Visible on both bone and sea. Never removed. */
+  /* Visible on the ground, on surface and on sea. Never removed. */
   :focus-visible {
     outline: 2px solid var(--color-persimmon);
     outline-offset: 2px;
