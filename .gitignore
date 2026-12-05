@@ -35,3 +35,6 @@ tsconfig.tsbuildinfo
 
 # v1 UI, kept for reference after the direction reset
 _archive/
+
+# Personal Claude Code settings (per machine, not shared)
+.claude/settings.local.json
